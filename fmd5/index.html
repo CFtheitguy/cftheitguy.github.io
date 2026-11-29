@@ -137,7 +137,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-o
 
 footer{padding:22px 32px 90px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a:hover{color:var(--ink)}
-.demo{position:fixed;right:16px;bottom:16px;background:var(--side);color:#fff;font-size:.8rem;padding:9px 14px;border-radius:10px;z-index:50;display:flex;gap:10px}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--side);color:#fff;font-size:.8rem;padding:9px 14px;border-radius:10px;z-index:50;display:flex;flex-wrap:wrap;max-width:calc(100vw - 32px);gap:10px}
 .demo a{opacity:.55}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
 
 @media(max-width:1000px){
@@ -299,7 +299,7 @@ footer a:hover{color:var(--ink)}
 <footer><span>© 2010–<span id="y"></span> FMD Business Solutions Inc.</span><span><a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">LinkedIn</a></span></footer>
 </main>
 
-<div class="demo"><span>Demo</span><a href="../fmd1/">1</a><a href="../fmd2/">2</a><a href="../fmd3/">3</a><a href="../fmd4/">4</a><a class="on" href="../fmd5/">5</a></div>
+<div class="demo"><span>Demo</span><a href="../fmd1/">1</a><a href="../fmd2/">2</a><a href="../fmd3/">3</a><a href="../fmd4/">4</a><a class="on" href="../fmd5/">5</a><a href="../fmd6/">6</a><a href="../fmd7/">7</a><a href="../fmd8/">8</a><a href="../fmd9/">9</a><a href="../fmd10/">10</a><a href="../fmd11/">11</a><a href="../fmd12/">12</a><a href="../fmd13/">13</a><a href="../fmd14/">14</a><a href="../fmd15/">15</a></div>
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
