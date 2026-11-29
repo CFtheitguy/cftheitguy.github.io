@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seller Tools | FMD Business Solutions</title>
+<meta name="description" content="Design demo 1 (The Ledger) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f0e3;--paper2:#ece5d3;--ink:#1b1a17;--soft:#5c574c;--rule:#b9c9b4;--red:#b3261e;--margin:#d98880;--green:#2e5d43}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.label{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);max-width:17ch}
+h2 em,h1 em{font-style:italic;color:var(--red)}
+section{padding:92px 0;border-top:1px solid var(--ink)}
+.sec-head{display:grid;grid-template-columns:160px 1fr;gap:28px;margin-bottom:48px;align-items:start}
+.sec-head .label{padding-top:14px}
+.sec-head p{color:var(--soft);max-width:54ch;margin-top:16px}
+
+/* masthead */
+.mast{border-bottom:3px double var(--ink);position:sticky;top:0;background:var(--paper);z-index:20}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;height:64px}
+.firm{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
+.firm span{color:var(--red)}
+.mast nav{display:flex;gap:26px;align-items:center}
+.mast nav a{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.mast nav a:hover{color:var(--red)}
+.mast .tel{border:1px solid var(--ink);padding:9px 14px;white-space:nowrap}
+.mast .tel:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:70px 0 84px;border-top:0;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 8px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.1rem);background:var(--paper);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 8px 0 0}
+.hero .intro{margin-top:30px;max-width:44ch;font-size:1.18rem;background:var(--paper);padding:10px 10px 10px 0}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:16px 22px;border:1px solid var(--ink);background:var(--paper);display:inline-block;cursor:pointer;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* reconciliation sheet */
+.sheet{background:#fffdf6;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative}
+.sheet-top{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ink)}
+.rec{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-variant-numeric:tabular-nums}
+.rec td{padding:9px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.rec td:first-child{padding-left:18px;color:var(--soft);width:1%}
+.rec td.d{white-space:normal;width:100%}
+.rec td.a{text-align:right;border-left:1px solid var(--margin)}
+.rec td.t{width:38px;text-align:center;border-left:1px solid var(--margin);color:var(--green);font-weight:600}
+.rec td.t i{opacity:0;transition:opacity .25s;font-style:normal}
+.rec tr.ok td.t i{opacity:1}
+.rec tr.ok td.d,.rec tr.ok td.a{color:var(--soft)}
+.neg{color:var(--red)}
+.diff{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px;border-top:1px solid var(--ink)}
+.diff b{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:500;color:var(--red);border-bottom:3px double currentColor;transition:color .4s}
+.diff b.zero{color:var(--ink)}
+.stamp{position:absolute;right:26px;top:42%;font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.18em;font-size:1.05rem;color:var(--green);border:3px solid var(--green);padding:8px 14px;transform:rotate(-9deg) scale(1.6);opacity:0;transition:.35s cubic-bezier(.2,1.4,.4,1);background:rgba(255,253,246,.85)}
+.stamp.on{opacity:.92;transform:rotate(-9deg) scale(1)}
+.sheet-foot{display:flex;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--rule)}
+.sheet-foot button{background:none;border:0;cursor:pointer;text-decoration:underline;color:var(--soft)}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.facts div{padding:22px 24px;border-left:1px solid var(--ink)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-weight:500;font-size:1.5rem;line-height:1.2;margin-top:6px}
+
+/* ledger table */
+.ledger{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:3px double var(--ink)}
+.ledger th{text-align:left;padding:10px 16px;border-bottom:1px solid var(--ink)}
+.ledger td{padding:20px 16px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.ledger tr:nth-child(even) td{background:rgba(185,201,180,.22)}
+.ledger tr:hover td{background:#fffdf6}
+.ledger td:first-child,.ledger th:first-child{width:70px;color:var(--soft);border-right:1px solid var(--margin);box-shadow:3px 0 0 var(--paper),4px 0 0 var(--margin)}
+.ledger td.s{font-size:1.4rem;font-weight:500;width:32%;padding-left:24px}
+.ledger th:nth-child(2){padding-left:24px}
+.ledger td.w{color:var(--soft)}
+
+/* statement */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.stmt{background:#fffdf6;border:1px solid var(--ink);padding:26px 28px}
+.stmt h3{font-size:1.25rem;text-align:center}
+.stmt .label{display:block;text-align:center;margin:4px 0 18px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-family:"IBM Plex Mono",monospace;font-size:.84rem;font-variant-numeric:tabular-nums;border-bottom:1px dotted #bdb6a4}
+.line.in{padding-left:20px}
+.line.tot{border-bottom:0;border-top:1px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:600;font-size:.95rem}
+.line.tot span:last-child{border-bottom:3px double var(--ink)}
+.list{list-style:none;margin-top:26px}
+.list li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:44px 1fr;gap:8px}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.chips{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--soft);line-height:2}
+
+/* price list */
+.prices{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:3px double var(--ink)}
+.prices th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--ink)}
+.prices td{padding:22px 14px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.prices .n{font-size:1.4rem;font-weight:500}
+.prices .n small{display:block;font-size:.95rem;color:var(--soft);font-weight:400}
+.prices .r{text-align:right;white-space:nowrap}
+.prices s{color:var(--soft)}
+.prices .big{font-size:1.5rem;font-weight:500}
+.fine{margin-top:14px;color:var(--soft);font-size:.9rem;font-style:italic}
+
+/* principal */
+.photo{aspect-ratio:4/5;border:1px solid var(--ink);background:repeating-linear-gradient(135deg,var(--paper2) 0 10px,var(--paper) 10px 20px);display:flex;align-items:flex-end;padding:16px;max-width:380px}
+.photo span{background:var(--paper);padding:6px 10px;border:1px solid var(--ink)}
+.bio p{margin-top:18px;max-width:52ch}
+.bio p.q{font-size:1.45rem;line-height:1.3;font-style:italic}
+
+/* steps as journal */
+.journal{border-top:2px solid var(--ink)}
+.entry{display:grid;grid-template-columns:120px 1fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.entry h3{font-size:1.4rem}
+.entry p{color:var(--soft)}
+
+/* form */
+.formcard{background:#fffdf6;border:1px solid var(--ink);padding:30px}
+.formcard .top{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.f label{display:block;margin-top:18px}
+.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;padding:8px 0;color:var(--ink);border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-bottom:2px solid var(--red)}
+.contact-lines{margin-top:28px}
+.contact-lines .line{font-size:.86rem}
+.contact-lines a{text-decoration:none}.contact-lines a:hover{color:var(--red)}
+
+footer{border-top:3px double var(--ink);padding:30px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--red)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:.72rem;padding:9px 12px;z-index:50;display:flex;flex-wrap:wrap;max-width:calc(100vw - 32px);gap:10px}
+.demo a{text-decoration:none;opacity:.6}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:860px){
+ body{font-size:17px}
+ .mast nav a:not(.tel){display:none}.firm{font-size:.68rem;letter-spacing:.06em}.mast .tel{padding:8px 10px}.mast .wrap{gap:10px}
+ .hero-grid,.two{grid-template-columns:1fr;gap:40px}
+ .sec-head{grid-template-columns:1fr;gap:6px}
+ .facts{grid-template-columns:1fr 1fr}.facts div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+ .ledger td:first-child,.ledger th:first-child{display:none}
+ .ledger td{display:block;padding:4px 0}.ledger td.s{width:auto;padding:18px 0 0}.ledger td.w{padding-bottom:18px}.ledger th{display:none}
+ .ledger tr:nth-child(even) td{background:none}
+ .prices th{display:none}.prices td{display:block;padding:4px 0}.prices td.n{padding-top:20px}.prices .r{text-align:left}.prices tr td:last-child{padding-bottom:20px}
+ .entry{grid-template-columns:1fr;gap:4px}
+ .f{grid-template-columns:1fr}
+ section{padding:64px 0}
+ .sheet{box-shadow:5px 5px 0 var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp,.rec td.t i{transition:none}}
+.tools .hero{min-height:0;padding-bottom:5vh}.tools .services{padding-top:7vh;padding-bottom:7vh}h3 a:hover,td a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.deal{display:block;font-style:normal;font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+ <a class="firm" href="./">FMD<span>/</span>BUSINESS SOLUTIONS</a>
+ <nav>
+  <a href="./#services">Services</a><a href="./#payroll">Payroll</a><a href="./#sellers">Online sellers</a><a href="./#quickbooks">QuickBooks</a><a href="./#mayer">About</a><a href="../fmd/resources.html">Resources</a>
+  <a class="tel" href="tel:+18453161100">(845) 316-1100</a>
+ </nav>
+</div></header>
+
+<section class="hero" id="top" style="padding-bottom:64px"><div class="wrap">
+ <p class="label" style="margin-bottom:18px">Schedule T · Recommended by FMD</p>
+ <h1>Seller <em>tools.</em></h1>
+ <p class="intro">What we recommend to Amazon, eBay and Walmart sellers.</p>
+ <div class="acts"><a class="btn solid" href="./">Back to home</a><a class="btn" href="./#contact">Free consultation</a></div>
+</div></section>
+<section><div class="wrap">
+ <p class="label" style="margin:0px 0 12px">T-1 · Accounting</p>
+ <table class="ledger"><tr><th class="label">Ref.</th><th class="label">Tool</th><th class="label">What it does</th></tr><tr><td class="mono">01</td><td class="s"><a href="https://connectbooks.com/?fpr=mayer15" target="_blank" rel="noopener">ConnectBooks</a></td><td class="w">Amazon to QuickBooks integration. Analyze Amazon fees and charges.</td></tr><tr><td class="mono">02</td><td class="s"><a href="https://taxomate.com/?via=mayer-drummer" target="_blank" rel="noopener">taxomate</a></td><td class="w">QuickBooks and Amazon FBA integration.</td></tr><tr><td class="mono">03</td><td class="s"><a href="https://www.webgility.com/" target="_blank" rel="noopener">Webgility</a></td><td class="w">QuickBooks integration for online stores.</td></tr><tr><td class="mono">04</td><td class="s"><a href="http://www.syncwithconnex.com/" target="_blank" rel="noopener">Connex</a></td><td class="w">Syncs orders, customers and inventory with QuickBooks.</td></tr><tr><td class="mono">05</td><td class="s"><a href="https://www.taxjar.com/" target="_blank" rel="noopener">TaxJar</a></td><td class="w">E-commerce sales tax reporting and filing.</td></tr></table>
+ <p class="label" style="margin:64px 0 12px">T-2 · Analytics</p>
+ <table class="ledger"><tr><th class="label">Ref.</th><th class="label">Tool</th><th class="label">What it does</th></tr><tr><td class="mono">01</td><td class="s"><a href="https://sellerboard.com/?partner=00653" target="_blank" rel="noopener">Sellerboard</a></td><td class="w">Accurate profit analytics for Amazon sellers.</td></tr><tr><td class="mono">02</td><td class="s"><a href="https://junglescout.grsm.io/MayerDrummer" target="_blank" rel="noopener">Jungle Scout</a></td><td class="w">Sales analytics for selling on Amazon.</td></tr><tr><td class="mono">03</td><td class="s"><a href="https://www.gorillaroi.com/?fpr=mayer87" target="_blank" rel="noopener">Gorilla ROI</a></td><td class="w">Seller Central data in Google Sheets.</td></tr><tr><td class="mono">04</td><td class="s"><a href="http://www.ioscout.io/#a_aid=FMD" target="_blank" rel="noopener">IO Scout</a></td><td class="w">Product finder, keyword research and FBA calculator.</td></tr></table>
+ <p class="label" style="margin:64px 0 12px">T-3 · Operations</p>
+ <table class="ledger"><tr><th class="label">Ref.</th><th class="label">Tool</th><th class="label">What it does</th></tr><tr><td class="mono">01</td><td class="s"><a href="http://mbsy.co/bZRDF" target="_blank" rel="noopener">ShipStation</a></td><td class="w">E-commerce shipping program.</td></tr><tr><td class="mono">02</td><td class="s"><a href="http://www.teapplix.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Teapplix</a></td><td class="w">Order management.</td></tr><tr><td class="mono">03</td><td class="s"><a href="https://www.edesk.com/" target="_blank" rel="noopener">eDesk</a></td><td class="w">Helpdesk across multiple marketplaces.</td></tr><tr><td class="mono">04</td><td class="s"><a href="https://www.sharearefund.com/?ap_id=fmdbsinc" target="_blank" rel="noopener">Share A Refund</a></td><td class="w">Shipment auditing for FedEx and UPS.</td></tr></table>
+ <p class="label" style="margin:64px 0 12px">T-4 · Repricers</p>
+ <table class="ledger"><tr><th class="label">Ref.</th><th class="label">Tool</th><th class="label">What it does</th></tr><tr><td class="mono">01</td><td class="s"><a href="http://www.channelmax.net/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">ChannelMax</a></td><td class="w">Amazon repricer.</td></tr><tr><td class="mono">02</td><td class="s"><a href="https://www.repricerexpress.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Repricer Express</a></td><td class="w">Amazon repricer.</td></tr><tr><td class="mono">03</td><td class="s"><a href="http://www.repriceit.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Repriceit</a></td><td class="w">Amazon repricer.</td></tr><tr><td class="mono">04</td><td class="s"><a href="http://www.wiser.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Wiser</a></td><td class="w">Repricing for Amazon and eBay.</td></tr><tr><td class="mono">05</td><td class="s"><a href="https://www.teikametrics.com/" target="_blank" rel="noopener">Teikametrics</a></td><td class="w">Amazon repricing and optimization.</td></tr></table>
+ <p class="label" style="margin:64px 0 12px">T-5 · Feedback</p>
+ <table class="ledger"><tr><th class="label">Ref.</th><th class="label">Tool</th><th class="label">What it does</th></tr><tr><td class="mono">01</td><td class="s"><a href="https://www.feedbackwhiz.com/?r=2spp5tt3" target="_blank" rel="noopener">FeedbackWhiz</a></td><td class="w">Feedback repair, reviews and automated e-mails.</td></tr><tr><td class="mono">02</td><td class="s"><a href="https://account.ecomengine.com/apps/register/FeedbackFive?ref=5bdbe857-55ac-423c-89c5-aa4cf80ebad5" target="_blank" rel="noopener">FeedbackFive</a></td><td class="w">Feedback and review management.</td></tr></table>
+ <p class="label" style="margin:64px 0 12px">T-6 · Inventory</p>
+ <table class="ledger"><tr><th class="label">Ref.</th><th class="label">Tool</th><th class="label">What it does</th></tr><tr><td class="mono">01</td><td class="s"><a href="https://goo.gl/EswFCu?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Goflow</a></td><td class="w">Order, inventory and purchasing for multi-channel retailers. <em class="deal">Mention FMD for a special offer.</em></td></tr><tr><td class="mono">02</td><td class="s"><a href="https://restockpro.ecomengine.com/home/signup?ref=070f3de6-8e93-4c67-a15f-f7c665aa8d78" target="_blank" rel="noopener">Restock Pro</a></td><td class="w">POs and inbound FBA shipments at the touch of a button. <em class="deal">30-day trial instead of 14.</em></td></tr><tr><td class="mono">03</td><td class="s"><a href="https://www.ecomdash.com/?afmc=ez" target="_blank" rel="noopener">Ecomdash</a></td><td class="w">Inventory and order management. <em class="deal">Code ECOMDASH50: 50% off month one.</em></td></tr><tr><td class="mono">04</td><td class="s"><a href="https://www.inventoryahead.com/?fp_ref=mayer39" target="_blank" rel="noopener">Inventory Ahead</a></td><td class="w">Everything for e-commerce in one program.</td></tr><tr><td class="mono">05</td><td class="s"><a href="http://www.sellbrite.com/#_l_3z" target="_blank" rel="noopener">Sellbrite</a></td><td class="w">Multichannel listing and inventory management.</td></tr></table>
+</div></section>
+<footer><div class="wrap">
+ <span class="label">© 2010–<span id="y"></span> FMD Business Solutions Inc.</span>
+ <span class="label"><a href="../fmd/resources.html">Resources &amp; tax forms</a> · <a href="../fmd/shortcuts.html">Shortcuts</a> · <a href="../fmd/calendar.html">Calendar</a> · <a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a></span>
+</div></footer>
+
+<div class="demo"><span>Demo</span><a class="on" href="../fmd1/tools.html">1</a><a href="../fmd2/tools.html">2</a><a href="../fmd3/#stack">3</a><a href="../fmd4/tools.html">4</a><a href="../fmd5/tools.html">5</a><a href="../fmd6/tools.html">6</a><a href="../fmd7/tools.html">7</a><a href="../fmd8/tools.html">8</a><a href="../fmd9/tools.html">9</a><a href="../fmd10/tools.html">10</a><a href="../fmd11/tools.html">11</a><a href="../fmd12/tools.html">12</a><a href="../fmd13/tools.html">13</a><a href="../fmd14/tools.html">14</a><a href="../fmd15/tools.html">15</a></div>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>

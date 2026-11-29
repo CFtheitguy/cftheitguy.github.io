@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seller Tools | FMD Business Solutions</title>
+<meta name="description" content="Design demo 5 (The Dashboard) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--side:#0e1a16;--side2:#172822;--bg:#eef1ec;--card:#fff;--ink:#101713;--soft:#66706a;--line:#dfe4dd;--green:#0b7a53;--lime:#c4f25c;--red:#c8442f;--amber:#b7791f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.cap{font-family:"Geist Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05}
+
+/* shell */
+.side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);color:#dfe8e2;padding:22px 14px;display:flex;flex-direction:column;z-index:30}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;padding:0 10px 22px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:var(--side);font-style:normal;font-size:.8rem;font-weight:700}
+.side .cap{color:#7f918a;padding:16px 10px 6px}
+.side nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;font-size:.93rem;font-weight:500}
+.side nav a:hover,.side nav a.on{background:var(--side2);color:#fff}
+.side nav a span{font-family:"Geist Mono",monospace;font-size:.68rem;color:#7f918a}
+.side .me{margin-top:auto;background:var(--side2);border-radius:12px;padding:14px}
+.side .me b{display:block;font-weight:600}
+.side .me small{color:#9fb0a9;font-size:.8rem}
+.side .me a{display:block;margin-top:12px;background:var(--lime);color:var(--side);text-align:center;font-weight:600;padding:9px;border-radius:8px;font-size:.9rem}
+main{margin-left:248px}
+.top{position:sticky;top:0;z-index:20;background:rgba(238,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px}
+.crumb{font-size:.9rem;color:var(--soft)}.crumb b{color:var(--ink);font-weight:500}
+.top .r{display:flex;gap:10px;align-items:center}
+.pill{font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink)}
+.pill.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:hover{border-color:var(--ink)}.pill.go:hover{background:var(--green);border-color:var(--green)}
+.page{padding:36px 32px 0;max-width:1180px}
+section{margin-bottom:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.hd h3{font-size:.95rem;letter-spacing:-.01em}
+.badge{font-family:"Geist Mono",monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#e3f4ea;color:var(--green);white-space:nowrap}
+.badge.g{background:#eef0ee;color:var(--soft)}.badge.a{background:#fbf0d9;color:var(--amber)}
+
+/* hero */
+.hello{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:26px}
+.hello h1{font-size:clamp(2.2rem,4.6vw,3.7rem);max-width:17ch}
+.hello h1 em{font-style:normal;color:var(--green)}
+.hello p{color:var(--soft);font-size:1.08rem;max-width:56ch;margin-top:14px}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:16px 18px}
+.kpi b{display:block;font-size:1.7rem;font-weight:600;letter-spacing:-.03em;margin:8px 0 4px}
+.kpi small{font-size:.82rem;color:var(--soft)}
+.kpi .ok{color:var(--green);font-weight:600}
+.chart{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.bars{display:flex;align-items:flex-end;gap:10px;padding:22px 18px 8px;flex:1;min-height:210px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:100%}
+.bars i{display:block;border-radius:4px 4px 0 0;background:var(--green)}
+.bars i.e{background:#cfd8d2;border-radius:0}
+.bars span{font-family:"Geist Mono",monospace;font-size:.62rem;color:var(--soft);text-align:center;padding-top:6px}
+.legend{display:flex;gap:18px;padding:0 18px 16px;font-size:.8rem;color:var(--soft)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--green)}
+.legend i.e{background:#cfd8d2}
+.todo{grid-column:1/-1}
+.todo li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:.92rem}
+.todo li:last-child{border-bottom:0}
+.todo li:before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.todo li span:first-child{flex:1}
+.sample{margin-top:10px;font-size:.8rem;color:var(--soft)}
+
+/* section titles */
+.st{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.st h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.st p{color:var(--soft);max-width:48ch;margin-top:6px}
+
+/* services table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:10px 18px;border-bottom:1px solid var(--line);font-weight:400}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#f7f9f6}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+.tbl td:nth-child(2){color:var(--soft)}
+.tbl td:last-child{text-align:right}
+
+/* sellers */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.wf{padding:8px 18px 16px}
+.wf .r{display:grid;grid-template-columns:150px 1fr 84px;gap:12px;align-items:center;padding:7px 0;font-size:.88rem}
+.wf .track{height:16px;background:#f0f3ef;border-radius:4px;position:relative}
+.wf .track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--red)}
+.wf .track i.p{background:var(--green)}
+.wf .r span:last-child{text-align:right}
+.wf .r.t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:600}
+.feat{padding:6px 18px 10px}
+.feat div{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.feat div:last-child{border:0}
+.feat b{display:block}
+.feat span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 18px}
+.chips span{font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan{padding:18px}
+.plan h3{font-size:1.1rem;margin-top:10px}
+.plan .now{font-size:2rem;font-weight:600;letter-spacing:-.04em;margin-top:14px}
+.plan .now small{font-size:.85rem;font-weight:400;color:var(--soft);letter-spacing:0}
+.plan s{color:var(--soft);font-size:.85rem}
+.plan p{font-size:.86rem;color:var(--soft);margin-top:10px}
+.plan.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.plan.dark p,.plan.dark s,.plan.dark .now small{color:#9fb0a9}
+.plan.dark .badge{background:var(--lime);color:var(--side)}
+
+/* about */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px}
+.av{width:92px;height:92px;border-radius:50%;background:var(--side);color:var(--lime);display:grid;place-items:center;font-size:1.7rem;font-weight:600}
+.prof h3{font-size:1.5rem}
+.prof p{margin-top:10px;color:#3c4640;max-width:64ch}
+.prof .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+
+/* contact */
+.ticket{display:grid;grid-template-columns:1fr 300px}
+form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-right:1px solid var(--line)}
+form label{font-size:.82rem;font-weight:500}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;font:inherit;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f8faf7;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:-1px;background:#fff}
+.reach{padding:20px}
+.reach dt{margin-top:14px}.reach dt:first-child{margin-top:0}
+.reach dd{font-weight:500}
+.reach a:hover{color:var(--green)}
+
+footer{padding:22px 32px 90px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--ink)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--side);color:#fff;font-size:.8rem;padding:9px 14px;border-radius:10px;z-index:50;display:flex;flex-wrap:wrap;max-width:calc(100vw - 32px);gap:10px}
+.demo a{opacity:.55}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:1000px){
+ .side{position:sticky;top:0;inset:auto;width:auto;flex-direction:row;align-items:center;padding:10px 14px;gap:8px;overflow-x:auto}
+ .logo{padding:0 8px 0 0}.side .cap,.side .me,.side nav a span{display:none}
+ .side nav{display:flex;gap:2px;white-space:nowrap}
+ main{margin-left:0}.top{position:static;padding:0 18px}.crumb{display:none}.top .r{width:100%;justify-content:space-between}
+ html{scroll-padding-top:60px}
+ .page{padding:26px 18px 0}
+ .hello{grid-template-columns:1fr}
+ .dash{grid-template-columns:1fr 1fr}
+ .two,.ticket{grid-template-columns:1fr}
+ form{border-right:0;border-bottom:1px solid var(--line)}
+ .plans{grid-template-columns:1fr 1fr}
+ .tbl th{display:none}.tbl td{display:block;padding:2px 18px;border:0;text-align:left!important}.tbl td:first-child{padding-top:14px}.tbl td:last-child{padding-bottom:14px;border-bottom:1px solid var(--line)}
+ footer{padding:22px 18px 90px}
+}
+@media(max-width:560px){.dash,.plans{grid-template-columns:1fr}.chart{grid-column:auto}.wf .r{grid-template-columns:104px 1fr 72px;font-size:.8rem}form{grid-template-columns:1fr}.prof{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tools .hero{min-height:0;padding-bottom:5vh}.tools .services{padding-top:7vh;padding-bottom:7vh}h3 a:hover,td a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.deal{display:block;font-style:normal;font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+ <a class="logo" href="./"><i>F</i>FMD Business</a>
+ <nav>
+  <div class="cap">Workspace</div>
+  <a href="./">Overview</a>
+  <a href="./#services">Services <span>9</span></a>
+  <a href="./#payroll">Payroll</a>
+  <a href="./#sellers">E-commerce</a>
+  <a href="./#quickbooks">Buy QuickBooks <span>4</span></a>
+  <a href="./#about">About</a>
+  <a href="./#contact">Contact</a>
+  <div class="cap">Library</div>
+  <a class="on" href="tools.html">Seller tools</a>
+  <a href="../fmd/resources.html">Resources &amp; forms</a>
+  <a href="../fmd/shortcuts.html">Shortcuts</a>
+  <a href="../fmd/calendar.html">Calendar</a>
+ </nav>
+ <div class="me"><b>Free consultation</b><small>Mon–Thu, 9 AM – 6 PM</small><a href="tel:+18453161100">(845) 316-1100</a></div>
+</aside>
+
+<main>
+<div class="top"><span class="crumb">FMD Business Solutions / <b>Seller tools</b></span><div class="r"><a class="pill" href="tel:+18453161100">(845) 316-1100</a><a class="pill go" href="./#contact">Book a consultation</a></div></div>
+
+<div class="page" id="top">
+<section>
+ <div class="hello"><div><span class="cap">Recommended by FMD</span><h1 style="margin-top:10px">Seller <em>tools</em></h1><p>What we recommend to Amazon, eBay and Walmart sellers.</p></div></div>
+ <div class="card"><table class="tbl"><tr><th class="cap">Tool</th><th class="cap">What it does</th><th class="cap" style="text-align:right">Category</th></tr><tr><td><a href="https://connectbooks.com/?fpr=mayer15" target="_blank" rel="noopener">ConnectBooks ↗</a></td><td>Amazon to QuickBooks integration. Analyze Amazon fees and charges.</td><td><span class="badge g">Accounting</span></td></tr><tr><td><a href="https://taxomate.com/?via=mayer-drummer" target="_blank" rel="noopener">taxomate ↗</a></td><td>QuickBooks and Amazon FBA integration.</td><td><span class="badge g">Accounting</span></td></tr><tr><td><a href="https://www.webgility.com/" target="_blank" rel="noopener">Webgility ↗</a></td><td>QuickBooks integration for online stores.</td><td><span class="badge g">Accounting</span></td></tr><tr><td><a href="http://www.syncwithconnex.com/" target="_blank" rel="noopener">Connex ↗</a></td><td>Syncs orders, customers and inventory with QuickBooks.</td><td><span class="badge g">Accounting</span></td></tr><tr><td><a href="https://www.taxjar.com/" target="_blank" rel="noopener">TaxJar ↗</a></td><td>E-commerce sales tax reporting and filing.</td><td><span class="badge g">Accounting</span></td></tr><tr><td><a href="https://sellerboard.com/?partner=00653" target="_blank" rel="noopener">Sellerboard ↗</a></td><td>Accurate profit analytics for Amazon sellers.</td><td><span class="badge g">Analytics</span></td></tr><tr><td><a href="https://junglescout.grsm.io/MayerDrummer" target="_blank" rel="noopener">Jungle Scout ↗</a></td><td>Sales analytics for selling on Amazon.</td><td><span class="badge g">Analytics</span></td></tr><tr><td><a href="https://www.gorillaroi.com/?fpr=mayer87" target="_blank" rel="noopener">Gorilla ROI ↗</a></td><td>Seller Central data in Google Sheets.</td><td><span class="badge g">Analytics</span></td></tr><tr><td><a href="http://www.ioscout.io/#a_aid=FMD" target="_blank" rel="noopener">IO Scout ↗</a></td><td>Product finder, keyword research and FBA calculator.</td><td><span class="badge g">Analytics</span></td></tr><tr><td><a href="http://mbsy.co/bZRDF" target="_blank" rel="noopener">ShipStation ↗</a></td><td>E-commerce shipping program.</td><td><span class="badge g">Operations</span></td></tr><tr><td><a href="http://www.teapplix.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Teapplix ↗</a></td><td>Order management.</td><td><span class="badge g">Operations</span></td></tr><tr><td><a href="https://www.edesk.com/" target="_blank" rel="noopener">eDesk ↗</a></td><td>Helpdesk across multiple marketplaces.</td><td><span class="badge g">Operations</span></td></tr><tr><td><a href="https://www.sharearefund.com/?ap_id=fmdbsinc" target="_blank" rel="noopener">Share A Refund ↗</a></td><td>Shipment auditing for FedEx and UPS.</td><td><span class="badge g">Operations</span></td></tr><tr><td><a href="http://www.channelmax.net/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">ChannelMax ↗</a></td><td>Amazon repricer.</td><td><span class="badge g">Repricers</span></td></tr><tr><td><a href="https://www.repricerexpress.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Repricer Express ↗</a></td><td>Amazon repricer.</td><td><span class="badge g">Repricers</span></td></tr><tr><td><a href="http://www.repriceit.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Repriceit ↗</a></td><td>Amazon repricer.</td><td><span class="badge g">Repricers</span></td></tr><tr><td><a href="http://www.wiser.com/?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Wiser ↗</a></td><td>Repricing for Amazon and eBay.</td><td><span class="badge g">Repricers</span></td></tr><tr><td><a href="https://www.teikametrics.com/" target="_blank" rel="noopener">Teikametrics ↗</a></td><td>Amazon repricing and optimization.</td><td><span class="badge g">Repricers</span></td></tr><tr><td><a href="https://www.feedbackwhiz.com/?r=2spp5tt3" target="_blank" rel="noopener">FeedbackWhiz ↗</a></td><td>Feedback repair, reviews and automated e-mails.</td><td><span class="badge g">Feedback</span></td></tr><tr><td><a href="https://account.ecomengine.com/apps/register/FeedbackFive?ref=5bdbe857-55ac-423c-89c5-aa4cf80ebad5" target="_blank" rel="noopener">FeedbackFive ↗</a></td><td>Feedback and review management.</td><td><span class="badge g">Feedback</span></td></tr><tr><td><a href="https://goo.gl/EswFCu?utm_source=FMDbusiness.com" target="_blank" rel="noopener">Goflow ↗</a></td><td>Order, inventory and purchasing for multi-channel retailers. <em class="deal">Mention FMD for a special offer.</em></td><td><span class="badge g">Inventory</span></td></tr><tr><td><a href="https://restockpro.ecomengine.com/home/signup?ref=070f3de6-8e93-4c67-a15f-f7c665aa8d78" target="_blank" rel="noopener">Restock Pro ↗</a></td><td>POs and inbound FBA shipments at the touch of a button. <em class="deal">30-day trial instead of 14.</em></td><td><span class="badge g">Inventory</span></td></tr><tr><td><a href="https://www.ecomdash.com/?afmc=ez" target="_blank" rel="noopener">Ecomdash ↗</a></td><td>Inventory and order management. <em class="deal">Code ECOMDASH50: 50% off month one.</em></td><td><span class="badge g">Inventory</span></td></tr><tr><td><a href="https://www.inventoryahead.com/?fp_ref=mayer39" target="_blank" rel="noopener">Inventory Ahead ↗</a></td><td>Everything for e-commerce in one program.</td><td><span class="badge g">Inventory</span></td></tr><tr><td><a href="http://www.sellbrite.com/#_l_3z" target="_blank" rel="noopener">Sellbrite ↗</a></td><td>Multichannel listing and inventory management.</td><td><span class="badge g">Inventory</span></td></tr></table></div>
+</section>
+</div>
+<footer><span>© 2010–<span id="y"></span> FMD Business Solutions Inc.</span><span><a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">LinkedIn</a></span></footer>
+</main>
+
+<div class="demo"><span>Demo</span><a href="../fmd1/tools.html">1</a><a href="../fmd2/tools.html">2</a><a href="../fmd3/#stack">3</a><a href="../fmd4/tools.html">4</a><a class="on" href="../fmd5/tools.html">5</a><a href="../fmd6/tools.html">6</a><a href="../fmd7/tools.html">7</a><a href="../fmd8/tools.html">8</a><a href="../fmd9/tools.html">9</a><a href="../fmd10/tools.html">10</a><a href="../fmd11/tools.html">11</a><a href="../fmd12/tools.html">12</a><a href="../fmd13/tools.html">13</a><a href="../fmd14/tools.html">14</a><a href="../fmd15/tools.html">15</a></div>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
