@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FMD Business Solutions | Bookkeeping, Payroll &amp; QuickBooks, Monroe NY</title>
+<meta name="description" content="Design demo 1 (The Ledger) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f0e3;--paper2:#ece5d3;--ink:#1b1a17;--soft:#5c574c;--rule:#b9c9b4;--red:#b3261e;--margin:#d98880;--green:#2e5d43}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.label{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);max-width:17ch}
+h2 em,h1 em{font-style:italic;color:var(--red)}
+section{padding:92px 0;border-top:1px solid var(--ink)}
+.sec-head{display:grid;grid-template-columns:160px 1fr;gap:28px;margin-bottom:48px;align-items:start}
+.sec-head .label{padding-top:14px}
+.sec-head p{color:var(--soft);max-width:54ch;margin-top:16px}
+
+/* masthead */
+.mast{border-bottom:3px double var(--ink);position:sticky;top:0;background:var(--paper);z-index:20}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;height:64px}
+.firm{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
+.firm span{color:var(--red)}
+.mast nav{display:flex;gap:26px;align-items:center}
+.mast nav a{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.mast nav a:hover{color:var(--red)}
+.mast .tel{border:1px solid var(--ink);padding:9px 14px;white-space:nowrap}
+.mast .tel:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:70px 0 84px;border-top:0;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);background-position:0 8px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.1rem);background:var(--paper);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 8px 0 0}
+.hero .intro{margin-top:30px;max-width:44ch;font-size:1.18rem;background:var(--paper);padding:10px 10px 10px 0}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:16px 22px;border:1px solid var(--ink);background:var(--paper);display:inline-block;cursor:pointer;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* reconciliation sheet */
+.sheet{background:#fffdf6;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative}
+.sheet-top{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ink)}
+.rec{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-variant-numeric:tabular-nums}
+.rec td{padding:9px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.rec td:first-child{padding-left:18px;color:var(--soft);width:1%}
+.rec td.d{white-space:normal;width:100%}
+.rec td.a{text-align:right;border-left:1px solid var(--margin)}
+.rec td.t{width:38px;text-align:center;border-left:1px solid var(--margin);color:var(--green);font-weight:600}
+.rec td.t i{opacity:0;transition:opacity .25s;font-style:normal}
+.rec tr.ok td.t i{opacity:1}
+.rec tr.ok td.d,.rec tr.ok td.a{color:var(--soft)}
+.neg{color:var(--red)}
+.diff{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px;border-top:1px solid var(--ink)}
+.diff b{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:500;color:var(--red);border-bottom:3px double currentColor;transition:color .4s}
+.diff b.zero{color:var(--ink)}
+.stamp{position:absolute;right:26px;top:42%;font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.18em;font-size:1.05rem;color:var(--green);border:3px solid var(--green);padding:8px 14px;transform:rotate(-9deg) scale(1.6);opacity:0;transition:.35s cubic-bezier(.2,1.4,.4,1);background:rgba(255,253,246,.85)}
+.stamp.on{opacity:.92;transform:rotate(-9deg) scale(1)}
+.sheet-foot{display:flex;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--rule)}
+.sheet-foot button{background:none;border:0;cursor:pointer;text-decoration:underline;color:var(--soft)}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.facts div{padding:22px 24px;border-left:1px solid var(--ink)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-weight:500;font-size:1.5rem;line-height:1.2;margin-top:6px}
+
+/* ledger table */
+.ledger{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:3px double var(--ink)}
+.ledger th{text-align:left;padding:10px 16px;border-bottom:1px solid var(--ink)}
+.ledger td{padding:20px 16px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.ledger tr:nth-child(even) td{background:rgba(185,201,180,.22)}
+.ledger tr:hover td{background:#fffdf6}
+.ledger td:first-child,.ledger th:first-child{width:70px;color:var(--soft);border-right:1px solid var(--margin);box-shadow:3px 0 0 var(--paper),4px 0 0 var(--margin)}
+.ledger td.s{font-size:1.4rem;font-weight:500;width:32%;padding-left:24px}
+.ledger th:nth-child(2){padding-left:24px}
+.ledger td.w{color:var(--soft)}
+
+/* statement */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.stmt{background:#fffdf6;border:1px solid var(--ink);padding:26px 28px}
+.stmt h3{font-size:1.25rem;text-align:center}
+.stmt .label{display:block;text-align:center;margin:4px 0 18px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-family:"IBM Plex Mono",monospace;font-size:.84rem;font-variant-numeric:tabular-nums;border-bottom:1px dotted #bdb6a4}
+.line.in{padding-left:20px}
+.line.tot{border-bottom:0;border-top:1px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:600;font-size:.95rem}
+.line.tot span:last-child{border-bottom:3px double var(--ink)}
+.list{list-style:none;margin-top:26px}
+.list li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:44px 1fr;gap:8px}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.chips{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--soft);line-height:2}
+
+/* price list */
+.prices{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:3px double var(--ink)}
+.prices th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--ink)}
+.prices td{padding:22px 14px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.prices .n{font-size:1.4rem;font-weight:500}
+.prices .n small{display:block;font-size:.95rem;color:var(--soft);font-weight:400}
+.prices .r{text-align:right;white-space:nowrap}
+.prices s{color:var(--soft)}
+.prices .big{font-size:1.5rem;font-weight:500}
+.fine{margin-top:14px;color:var(--soft);font-size:.9rem;font-style:italic}
+
+/* principal */
+.photo{aspect-ratio:4/5;border:1px solid var(--ink);background:repeating-linear-gradient(135deg,var(--paper2) 0 10px,var(--paper) 10px 20px);display:flex;align-items:flex-end;padding:16px;max-width:380px}
+.photo span{background:var(--paper);padding:6px 10px;border:1px solid var(--ink)}
+.bio p{margin-top:18px;max-width:52ch}
+.bio p.q{font-size:1.45rem;line-height:1.3;font-style:italic}
+
+/* steps as journal */
+.journal{border-top:2px solid var(--ink)}
+.entry{display:grid;grid-template-columns:120px 1fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.entry h3{font-size:1.4rem}
+.entry p{color:var(--soft)}
+
+/* form */
+.formcard{background:#fffdf6;border:1px solid var(--ink);padding:30px}
+.formcard .top{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.f label{display:block;margin-top:18px}
+.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;padding:8px 0;color:var(--ink);border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-bottom:2px solid var(--red)}
+.contact-lines{margin-top:28px}
+.contact-lines .line{font-size:.86rem}
+.contact-lines a{text-decoration:none}.contact-lines a:hover{color:var(--red)}
+
+footer{border-top:3px double var(--ink);padding:30px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--red)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:.72rem;padding:9px 12px;z-index:50;display:flex;gap:10px}
+.demo a{text-decoration:none;opacity:.6}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:860px){
+ body{font-size:17px}
+ .mast nav a:not(.tel){display:none}
+ .hero-grid,.two{grid-template-columns:1fr;gap:40px}
+ .sec-head{grid-template-columns:1fr;gap:6px}
+ .facts{grid-template-columns:1fr 1fr}.facts div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+ .ledger td:first-child,.ledger th:first-child{display:none}
+ .ledger td{display:block;padding:4px 0}.ledger td.s{width:auto;padding:18px 0 0}.ledger td.w{padding-bottom:18px}.ledger th{display:none}
+ .ledger tr:nth-child(even) td{background:none}
+ .prices th{display:none}.prices td{display:block;padding:4px 0}.prices td.n{padding-top:20px}.prices .r{text-align:left}.prices tr td:last-child{padding-bottom:20px}
+ .entry{grid-template-columns:1fr;gap:4px}
+ .f{grid-template-columns:1fr}
+ section{padding:64px 0}
+ .sheet{box-shadow:5px 5px 0 var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp,.rec td.t i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="wrap">
+ <a class="firm" href="#top">FMD<span>/</span>BUSINESS SOLUTIONS</a>
+ <nav>
+  <a href="#services">Services</a><a href="#sellers">Online sellers</a><a href="#quickbooks">QuickBooks</a><a href="#mayer">About</a><a href="../fmd/resources.html">Resources</a>
+  <a class="tel" href="tel:+18453161100">(845) 316-1100</a>
+ </nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <h1>Every account, matched <em>to the penny.</em></h1>
+  <p class="intro">FMD Business Solutions keeps the books, runs the payroll and files the taxes for small businesses and online sellers. We have done it from Monroe, New York since 2010.</p>
+  <div class="acts"><a class="btn solid" href="#contact">Book a free consultation</a><a class="btn" href="tel:+18453161100">Call (845) 316-1100</a></div>
+ </div>
+ <div class="sheet" id="sheet" aria-label="Illustration of a bank reconciliation">
+  <div class="sheet-top"><span class="label">Bank reconciliation</span><span class="label">Period ending 03/31</span></div>
+  <table class="rec" id="rec"></table>
+  <div class="diff"><span class="label">Left to match</span><b id="diff">$0.00</b></div>
+  <div class="stamp" id="stamp">BALANCED</div>
+  <div class="sheet-foot"><span class="label">Illustration only</span><button class="label" id="again" type="button">Run again</button></div>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="facts">
+ <div><span class="label">In business since</span><b class="mono">2010</b></div>
+ <div><span class="label">Intuit</span><b>Premier Reseller &amp; Certified ProAdvisor</b></div>
+ <div><span class="label">Specialty</span><b>Amazon, eBay &amp; Walmart sellers</b></div>
+ <div><span class="label">Office</span><b>Monroe, NY</b></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <div class="sec-head"><span class="label">Schedule A<br>Services</span><div><h2>The work that can't be allowed to <em>fall behind.</em></h2><p>One firm for the whole back office. Take a single line or the full schedule.</p></div></div>
+ <table class="ledger">
+  <tr><th class="label">Ref.</th><th class="label">Service</th><th class="label">What it covers</th></tr>
+  <tr><td class="mono">01</td><td class="s">Monthly bookkeeping</td><td class="w">Write-up services and categorized transactions, so the books are always ready for your accountant or lender.</td></tr>
+  <tr><td class="mono">02</td><td class="s">Bank &amp; card reconciliation</td><td class="w">Every account matched each month, so errors and surprises are caught early.</td></tr>
+  <tr><td class="mono">03</td><td class="s">Payroll</td><td class="w">On-time payroll, direct deposit, payroll tax filings and unemployment forms.</td></tr>
+  <tr><td class="mono">04</td><td class="s">Sales &amp; income tax</td><td class="w">Sales tax filing across jurisdictions and income tax preparation, on schedule.</td></tr>
+  <tr><td class="mono">05</td><td class="s">Financial statements</td><td class="w">Profit and loss, balance sheet and cash-flow reporting that shows where the business stands.</td></tr>
+  <tr><td class="mono">06</td><td class="s">HR for small business</td><td class="w">Practical human-resources support for growing teams without an HR department.</td></tr>
+  <tr><td class="mono">07</td><td class="s">QuickBooks training</td><td class="w">Group or one-on-one classes at beginner, intermediate and advanced level, plus Word, Excel and Outlook.</td></tr>
+  <tr><td class="mono">08</td><td class="s">On-site &amp; remote support</td><td class="w">Company setup, troubleshooting and procedures built around how your business actually runs.</td></tr>
+  <tr><td class="mono">09</td><td class="s">QuickBooks POS &amp; Enterprise</td><td class="w">Implementation of QuickBooks Pro, Premier, Enterprise and Point of Sale.</td></tr>
+ </table>
+</div></section>
+
+<section id="sellers"><div class="wrap">
+ <div class="sec-head"><span class="label">Schedule B<br>Online sellers</span><div><h2>A marketplace payout is not <em>one number.</em></h2><p>Fees, refunds, reimbursements and reserves are all folded into the deposit. We take the settlement report apart and book each piece where it belongs.</p></div></div>
+ <div class="two">
+  <div class="stmt">
+   <h3>Settlement, as it should be booked</h3><span class="label">Illustrative figures</span>
+   <div class="line"><span>Gross product sales</span><span>18,640.00</span></div>
+   <div class="line in"><span>Less: referral fees</span><span class="neg">(2,796.00)</span></div>
+   <div class="line in"><span>Less: fulfillment fees</span><span class="neg">(3,112.40)</span></div>
+   <div class="line in"><span>Less: refunds</span><span class="neg">(941.18)</span></div>
+   <div class="line in"><span>Add: reimbursements</span><span>88.74</span></div>
+   <div class="line in"><span>Less: reserve held</span><span class="neg">(600.00)</span></div>
+   <div class="line tot"><span>Deposit to bank</span><span>11,279.16</span></div>
+  </div>
+  <div>
+   <ul class="list">
+    <li><span class="mono label">B-1</span><span><strong>Settlement reconciliation</strong> for Amazon, eBay/PayPal, Walmart and more.</span></li>
+    <li><span class="mono label">B-2</span><span><strong>SKU-level profitability</strong>, with fees, cost of goods and refunds tracked properly.</span></li>
+    <li><span class="mono label">B-3</span><span><strong>Sales tax compliance</strong> for multi-state online sales.</span></li>
+    <li><span class="mono label">B-4</span><span><strong>Tool recommendations.</strong> We know the integrations that connect your store to QuickBooks.</span></li>
+   </ul>
+   <p class="chips">Amazon Seller Central · eBay · PayPal · Walmart · Webgility · Connex · taxomate · TaxJar · ShipStation · Sellerboard</p>
+   <div class="acts"><a class="btn" href="../fmd/ecommerce.html">All recommended seller tools</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="quickbooks"><div class="wrap">
+ <div class="sec-head"><span class="label">Schedule C<br>QuickBooks</span><div><h2>Buy QuickBooks through us and have it <em>set up right.</em></h2><p>Discounted pricing, plus the people who will configure it and support you afterward.</p></div></div>
+ <table class="prices">
+  <tr><th class="label">Product</th><th class="label">Includes</th><th class="label r">List</th><th class="label r">Through FMD</th></tr>
+  <tr><td class="n">QuickBooks Online Essentials<small>For small teams getting organized</small></td><td>Bills, time tracking and multiple users. Setup assistance from FMD.</td><td class="r mono"><s>$75.00/mo</s></td><td class="r mono"><span class="big">$52.50</span>/mo<br><span class="label">30% off, 12 months</span></td></tr>
+  <tr><td class="n">QuickBooks Online Plus<small>For growing small businesses</small></td><td>Inventory and project tracking. Setup assistance from FMD.</td><td class="r mono"><s>$115.00/mo</s></td><td class="r mono"><span class="big">$80.50</span>/mo<br><span class="label">30% off, 12 months</span></td></tr>
+  <tr><td class="n">QuickBooks Online Advanced<small>For established, scaling teams</small></td><td>Advanced reporting and workflows. Setup, training and support.</td><td class="r mono"><s>$275.00/mo</s></td><td class="r mono"><span class="big">$192.50</span>/mo<br><span class="label">30% off, 12 months</span></td></tr>
+  <tr><td class="n">QuickBooks Enterprise<small>For complex, high-volume operations</small></td><td>Suited to inventory-heavy sellers. Consultants: ask about our referral bonus.</td><td class="r mono">On request</td><td class="r mono"><span class="big">12.5–20%</span> off<br><span class="label">Year-one list price</span></td></tr>
+ </table>
+ <p class="fine">Pricing follows Intuit promotions and is subject to change. Contact us to confirm current offers.</p>
+</div></section>
+
+<section id="mayer"><div class="wrap two">
+ <div class="photo"><span class="label">Portrait of Mayer goes here</span></div>
+ <div class="bio">
+  <span class="label">The principal</span>
+  <h2 style="margin-top:10px">Mayer Drummer</h2>
+  <p class="q">A Certified QuickBooks ProAdvisor who has taught thousands of students and business owners.</p>
+  <p class="chips" style="margin-top:14px">Certified in: QuickBooks · QuickBooks Advanced · Enterprise · Point of Sale</p>
+  <p>Mayer has given live seminars across the Tri-State Area, including at the Borough of Manhattan Community College, and teaches QuickBooks users and accounting professionals through online webinars.</p>
+  <p>FMD brings that classroom knowledge and hands-on experience to every client: company setup, training, support and procedures customized to each business, on-site or remote.</p>
+  <div class="acts"><a class="btn" href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">Mayer on LinkedIn</a></div>
+ </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <div class="sec-head"><span class="label">Journal<br>How we work</span><div><h2>Four entries, in <em>order.</em></h2></div></div>
+ <div class="journal">
+  <div class="entry"><span class="mono label">Entry 1</span><h3>Free consultation</h3><p>We learn about your business, your systems and where you need help.</p></div>
+  <div class="entry"><span class="mono label">Entry 2</span><h3>Clean-up &amp; setup</h3><p>We configure QuickBooks correctly and bring your books current.</p></div>
+  <div class="entry"><span class="mono label">Entry 3</span><h3>Ongoing service</h3><p>Monthly bookkeeping, payroll and filings, handled on a reliable schedule.</p></div>
+  <div class="entry"><span class="mono label">Entry 4</span><h3>Clear reporting</h3><p>Financial statements you can use to make decisions.</p></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+ <div>
+  <span class="label">Contact</span>
+  <h2 style="margin-top:10px">The first conversation is <em>free.</em></h2>
+  <div class="contact-lines">
+   <div class="line"><span>Phone</span><a href="tel:+18453161100">(845) 316-1100</a></div>
+   <div class="line"><span>E-mail</span><a href="mailto:info@fmdbusiness.com">info@fmdbusiness.com</a></div>
+   <div class="line"><span>Office</span><span>6 Leipnik Way, Monroe, NY 10950</span></div>
+   <div class="line"><span>Hours</span><span>Mon–Thu, 9:00 AM – 6:00 PM</span></div>
+  </div>
+ </div>
+ <form class="formcard" onsubmit="return sendMail(event)">
+  <div class="top"><span class="label">Request for consultation</span><span class="label">No charge</span></div>
+  <div class="f">
+   <label><span class="label">Name</span><input id="n" required autocomplete="name"></label>
+   <label><span class="label">Company</span><input id="c" autocomplete="organization"></label>
+   <label><span class="label">E-mail</span><input id="e" type="email" required autocomplete="email"></label>
+   <label><span class="label">Phone</span><input id="p" type="tel" autocomplete="tel"></label>
+   <label class="full"><span class="label">Interested in</span><select id="s"><option>Bookkeeping</option><option>Payroll</option><option>QuickBooks purchase / setup</option><option>E-commerce accounting</option><option>Tax filing</option><option>Training</option><option>Other</option></select></label>
+   <label class="full"><span class="label">Message</span><textarea id="m" rows="3"></textarea></label>
+  </div>
+  <div class="acts"><button class="btn solid">Send request</button></div>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <span class="label">© 2010–<span id="y"></span> FMD Business Solutions Inc.</span>
+ <span class="label"><a href="../fmd/resources.html">Resources &amp; tax forms</a> · <a href="../fmd/shortcuts.html">Shortcuts</a> · <a href="../fmd/calendar.html">Calendar</a> · <a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a></span>
+</div></footer>
+
+<div class="demo"><span>Demo</span><a class="on" href="../fmd1/">1</a><a href="../fmd2/">2</a><a href="../fmd3/">3</a></div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const rows=[['03/02','Deposit: Amazon settlement',12480.16],['03/04','ACH: Payroll',-6214.50],['03/07','Card: Shipping supplies',-318.42],['03/11','Deposit: Invoice 1042',3950.00],['03/15','ACH: Sales tax payment',-1127.63],['03/19','Check 2217: Rent',-2400.00],['03/26','Deposit: eBay / PayPal payout',1442.76]];
+const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const rec=document.getElementById('rec'),diff=document.getElementById('diff'),stamp=document.getElementById('stamp');
+rec.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="d">${r[1]}</td><td class="a ${r[2]<0?'neg':''}">${r[2]<0?'('+fmt(-r[2])+')':fmt(r[2])}</td><td class="t"><i>✓</i></td></tr>`).join('');
+const trs=[...rec.rows],total=rows.reduce((a,r)=>a+Math.abs(r[2]),0);
+let timer;
+function setDiff(v){diff.textContent='$'+fmt(Math.max(0,v));diff.classList.toggle('zero',v<.005)}
+function run(instant){
+ clearTimeout(timer);trs.forEach(t=>t.classList.remove('ok'));stamp.classList.remove('on');
+ let left=total,i=0;setDiff(left);
+ if(instant){trs.forEach(t=>t.classList.add('ok'));setDiff(0);stamp.classList.add('on');return}
+ (function step(){
+  if(i>=rows.length){stamp.classList.add('on');return}
+  trs[i].classList.add('ok');left-=Math.abs(rows[i][2]);setDiff(left);i++;timer=setTimeout(step,620);
+ })();
+}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setDiff(total);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();still?run(true):timer=setTimeout(()=>run(false),700)}},{threshold:.4}).observe(document.getElementById('sheet'));
+document.getElementById('again').onclick=()=>run(false);
+function sendMail(ev){ev.preventDefault();const v=id=>document.getElementById(id).value;
+const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('p')}\nInterested in: ${v('s')}\n\n${v('m')}`;
+location.href='mailto:info@fmdbusiness.com?subject='+encodeURIComponent('Website inquiry: '+v('s'))+'&body='+encodeURIComponent(body);return false}
+</script>
+</body>
+</html>

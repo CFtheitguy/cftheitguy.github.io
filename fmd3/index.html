@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FMD Business Solutions | Accounting for Amazon, eBay &amp; Walmart Sellers</title>
+<meta name="description" content="Design demo 3 (The Seller's Back Office) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--kraft:#d6b98c;--kraft2:#c9a876;--label:#fffdf7;--ink:#121212;--soft:#5a5348;--hot:#f0481e;--tape:#efe3c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--kraft)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tag{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{font-stretch:78%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:14ch}
+section{padding:84px 0}
+.label{background:var(--label);border:3px solid var(--ink)}
+.btn{display:inline-block;text-decoration:none;font-stretch:85%;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.95rem;padding:16px 24px;border:3px solid var(--ink);background:var(--ink);color:var(--label);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn.alt{background:var(--label);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.bar{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 17px,var(--ink) 17px 20px,transparent 20px 22px)}
+
+header{background:var(--ink);color:var(--label)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:20px}
+.brand{text-decoration:none;font-weight:900;font-stretch:78%;font-size:1.5rem;letter-spacing:.01em}
+.brand span{color:var(--hot)}
+header nav{display:flex;gap:26px;align-items:center}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--hot)}
+header .tel{background:var(--hot);color:#fff;padding:9px 14px}
+header .tel:hover{background:var(--label);color:var(--ink)}
+
+/* hero */
+.hero{padding:56px 0 76px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:stretch}
+.hero h1{font-size:clamp(3.2rem,9vw,7.4rem)}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero .lead{font-size:1.2rem;max-width:42ch;margin-top:26px;font-weight:500}
+.ship{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;max-width:560px}
+.ship div{padding:14px 16px}
+.ship div+div{border-left:3px solid var(--ink)}
+.ship b{display:block;font-stretch:85%;font-weight:800;font-size:1.05rem;line-height:1.2;margin-top:4px}
+
+/* calculator */
+.calc{display:flex;flex-direction:column}
+.calc-top{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:3px solid var(--ink)}
+.calc-in{padding:20px 18px 16px;border-bottom:3px solid var(--ink)}
+.calc-in output{display:block;font-stretch:78%;font-weight:900;font-size:3.2rem;line-height:1}
+input[type=range]{width:100%;margin-top:14px;accent-color:var(--hot);height:26px}
+.stack{display:flex;height:26px;border-bottom:3px solid var(--ink)}
+.stack i{display:block;height:100%;border-right:2px solid var(--ink)}
+.stack i:last-child{border-right:0}
+.rows{padding:6px 18px;flex:1}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #b9b2a2;font-family:"DM Mono",monospace;font-size:.84rem}
+.row span:first-child:before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;background:var(--c);border:1.5px solid var(--ink)}
+.row:last-child{border-bottom:0}
+.net{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px 18px;border-top:3px solid var(--ink);background:var(--ink);color:var(--label)}
+.net b{font-stretch:78%;font-weight:900;font-size:2.4rem;line-height:1;color:#ffd23f}
+.calc .bar{margin:12px 18px 0}
+.calc-note{padding:8px 18px 12px;color:var(--soft)}
+
+/* strip */
+.strip{background:var(--ink);color:var(--label);padding:16px 0;overflow:hidden}
+.strip .wrap{display:flex;gap:14px 40px;flex-wrap:wrap;justify-content:space-between}
+.strip b{color:#ffd23f;font-weight:500}
+
+/* what we do */
+.do{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px}
+.do>div{padding:24px 22px 28px;border-left:3px solid var(--ink)}
+.do>div:first-child{border-left:0}
+.do .num{font-stretch:78%;font-weight:900;font-size:3.4rem;line-height:1;color:var(--hot)}
+.do h3{font-size:1.5rem;margin:10px 0 10px;line-height:1}
+.do p{font-size:.97rem}
+
+/* stack */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 20px}
+.filters button{font-family:"DM Mono",monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:3px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--label)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool{background:var(--label);border:3px solid var(--ink);padding:16px 18px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .12s,box-shadow .12s}
+.tool:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.tool .tag{color:var(--soft);display:flex;justify-content:space-between}
+.tool h3{font-size:1.45rem;line-height:1}
+.tool p{font-size:.92rem;color:#3d382f}
+.tool .deal{align-self:flex-start;background:#ffd23f;border:2px solid var(--ink);padding:2px 8px;margin-top:4px}
+
+/* rest */
+.rest{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.rest ul{list-style:none;columns:2;column-gap:28px;padding:22px 24px}
+.rest li{padding:9px 0;border-bottom:1px dashed #b9b2a2;font-weight:600;font-size:.98rem;break-inside:avoid}
+.who{padding:26px}
+.who h3{font-size:2rem}
+.who p{margin-top:12px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.plan{padding:20px}
+.plan.hot{background:#ffd23f}
+.plan h3{font-size:1.4rem;line-height:1;margin-top:6px}
+.plan s{display:block;margin-top:16px;color:var(--soft)}
+.plan .now{font-stretch:78%;font-weight:900;font-size:2.6rem;line-height:1}
+.plan p{font-size:.9rem;margin-top:10px}
+.fine{margin-top:14px;font-size:.86rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr}
+.from{padding:28px;border-right:3px solid var(--ink)}
+.from h2{font-size:clamp(2rem,4vw,3.2rem)}
+.from dl{margin-top:26px}
+.from dt{margin-top:14px;color:var(--soft)}
+.from dd{font-weight:700;font-size:1.1rem}
+.from dd a{text-decoration:none}.from dd a:hover{color:var(--hot)}
+form{padding:28px}
+form .g{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+form label{display:block;margin-top:14px}
+form .full{grid-column:1/-1}
+form input,form select,form textarea{width:100%;font:inherit;padding:11px 12px;border:3px solid var(--ink);background:#fff;border-radius:0;margin-top:5px;color:var(--ink)}
+form input:focus,form select:focus,form textarea:focus{outline:3px solid var(--hot);outline-offset:0}
+
+footer{background:var(--ink);color:var(--label);padding:26px 0 84px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--hot)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--hot);color:#fff;font-family:"DM Mono",monospace;font-size:.76rem;padding:9px 12px;z-index:50;display:flex;gap:10px;border:2px solid var(--ink)}
+.demo a{text-decoration:none;opacity:.7}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:920px){
+ body{font-size:17px}
+ header nav a:not(.tel){display:none}
+ .hero-grid,.rest,.contact{grid-template-columns:1fr}
+ .do{grid-template-columns:1fr 1fr}.do>div{border-left:0;border-top:3px solid var(--ink)}.do>div:nth-child(even){border-left:3px solid var(--ink)}
+ .tools{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:1fr 1fr}
+ .from{border-right:0;border-bottom:3px solid var(--ink)}
+ section{padding:60px 0}
+}
+@media(max-width:560px){.tools,.plans,.do{grid-template-columns:1fr}.do>div:nth-child(even){border-left:0}.rest ul{columns:1}form .g{grid-template-columns:1fr}.calc-in output{font-size:2.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tool{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <a class="brand" href="#top">FMD<span>.</span></a>
+ <nav class="tag"><a href="#do">What we do</a><a href="#stack">Seller stack</a><a href="#quickbooks">QuickBooks</a><a href="#more">Not a seller?</a><a class="tel" href="tel:+18453161100">(845) 316-1100</a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <span class="tag">Accounting for Amazon, eBay &amp; Walmart sellers</span>
+  <h1 style="margin-top:14px">Your payout is not your <em>profit.</em></h1>
+  <p class="lead">Every marketplace deposit hides fees, refunds, reimbursements and reserves. FMD Business Solutions takes the settlement apart and gives you books you can trust.</p>
+  <div class="acts"><a class="btn" href="#contact">Book a free consultation</a><a class="btn alt" href="#stack">Browse the seller stack</a></div>
+  <div class="label ship">
+   <div><span class="tag">Ship from</span><b>Messy settlement reports</b></div>
+   <div><span class="tag">Ship to</span><b>Clean books in QuickBooks</b></div>
+  </div>
+ </div>
+ <div class="label calc" aria-label="Illustrative payout breakdown">
+  <div class="calc-top"><span class="tag">Settlement breakdown</span><span class="tag">Example</span></div>
+  <div class="calc-in">
+   <label class="tag" for="sales">Monthly marketplace sales</label>
+   <output id="out">$60,000</output>
+   <input id="sales" type="range" min="10000" max="300000" step="5000" value="60000">
+  </div>
+  <div class="stack" id="stackbar"></div>
+  <div class="rows" id="rows"></div>
+  <div class="net"><span class="tag">Lands in your bank</span><b id="net"></b></div>
+  <div class="bar"></div>
+  <p class="tag calc-note">Example percentages. Every account is different, which is the point.</p>
+ </div>
+</div></section>
+
+<div class="strip tag"><div class="wrap">
+ <span><b>Since</b> 2010</span><span><b>Intuit</b> Premier Reseller</span><span><b>Certified</b> QuickBooks ProAdvisor</span><span><b>Enterprise &amp; POS</b> specialists</span><span><b>Monroe, NY</b> · clients worldwide</span>
+</div></div>
+
+<section id="do"><div class="wrap">
+ <span class="tag">Contents of this shipment</span>
+ <h2 style="margin-top:10px">What we do for sellers.</h2>
+ <div class="label do">
+  <div><div class="num">01</div><h3>Settlement reconciliation</h3><p>Amazon, eBay/PayPal, Walmart and other marketplaces, booked line by line.</p></div>
+  <div><div class="num">02</div><h3>SKU-level profit</h3><p>Fees, cost of goods and refunds tracked properly, so you know what each product earns.</p></div>
+  <div><div class="num">03</div><h3>Sales tax</h3><p>Compliance and filing for multi-state online sales.</p></div>
+  <div><div class="num">04</div><h3>The right tools</h3><p>We know which integrations connect your store to QuickBooks, and we set them up.</p></div>
+ </div>
+</div></section>
+
+<section id="stack" style="padding-top:0"><div class="wrap">
+ <span class="tag">Recommended by FMD</span>
+ <h2 style="margin-top:10px">The seller stack.</h2>
+ <div class="filters" id="filters"></div>
+ <div class="tools" id="tools"></div>
+</div></section>
+
+<section id="quickbooks" style="padding-top:0"><div class="wrap">
+ <span class="tag">Purchase QuickBooks</span>
+ <h2 style="margin-top:10px">Buy it here. We set it up.</h2>
+ <div class="plans">
+  <div class="label plan"><span class="tag">Online</span><h3>Essentials</h3><s class="mono">$75/mo</s><div class="now">$52.50</div><p>Per month. 30% off for 12 months.</p></div>
+  <div class="label plan"><span class="tag">Online</span><h3>Plus</h3><s class="mono">$115/mo</s><div class="now">$80.50</div><p>Per month. 30% off for 12 months. Inventory and project tracking.</p></div>
+  <div class="label plan"><span class="tag">Online</span><h3>Advanced</h3><s class="mono">$275/mo</s><div class="now">$192.50</div><p>Per month. 30% off for 12 months. Advanced reporting.</p></div>
+  <div class="label plan hot"><span class="tag">Inventory-heavy sellers</span><h3>Enterprise</h3><s class="mono" style="text-decoration:none">Year one</s><div class="now">12.5–20%</div><p>Off list price. Consultants: ask about our referral bonus.</p></div>
+ </div>
+ <p class="fine tag">Pricing follows Intuit promotions and is subject to change. Contact us to confirm.</p>
+</div></section>
+
+<section id="more" style="padding-top:0"><div class="wrap rest">
+ <div>
+  <span class="tag">Not a seller?</span>
+  <h2 style="margin-top:10px">We do the rest too.</h2>
+  <div class="label" style="margin-top:30px"><ul>
+   <li>Monthly bookkeeping</li><li>Bank &amp; card reconciliation</li><li>Payroll &amp; tax filing</li><li>Sales tax filing</li><li>Unemployment forms</li><li>Financial statements</li><li>Income tax preparation</li><li>HR for small business</li><li>QuickBooks training</li><li>On-site &amp; remote support</li>
+  </ul></div>
+ </div>
+ <div class="label who">
+  <span class="tag">Packed by</span>
+  <h3 style="margin-top:8px">Mayer Drummer</h3>
+  <p>Certified QuickBooks ProAdvisor. Mayer has taught thousands of students and business owners through online webinars and live seminars across the Tri-State Area, including at the Borough of Manhattan Community College.</p>
+  <p>FMD has served small businesses and online sellers since 2010, on-site and remote.</p>
+  <div class="acts"><a class="btn alt" href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">LinkedIn</a><a class="btn alt" href="../fmd/resources.html">Resources</a></div>
+ </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="label contact">
+ <div class="from">
+  <span class="tag">Return address</span>
+  <h2 style="margin-top:10px">First call is free.</h2>
+  <dl>
+   <dt class="tag">Phone</dt><dd><a href="tel:+18453161100">(845) 316-1100</a></dd>
+   <dt class="tag">E-mail</dt><dd><a href="mailto:info@fmdbusiness.com">info@fmdbusiness.com</a></dd>
+   <dt class="tag">Office</dt><dd>6 Leipnik Way, Monroe, NY 10950</dd>
+   <dt class="tag">Hours</dt><dd>Mon–Thu, 9 AM – 6 PM</dd>
+  </dl>
+  <div class="bar" style="margin-top:26px"></div>
+ </div>
+ <form onsubmit="return sendMail(event)">
+  <span class="tag">Tell us what you sell and where</span>
+  <div class="g">
+   <label class="tag">Name<input id="n" required autocomplete="name"></label>
+   <label class="tag">Company<input id="c" autocomplete="organization"></label>
+   <label class="tag">E-mail<input id="e" type="email" required autocomplete="email"></label>
+   <label class="tag">Phone<input id="p" type="tel" autocomplete="tel"></label>
+   <label class="tag full">I need help with<select id="s"><option>E-commerce accounting</option><option>Bookkeeping</option><option>Payroll</option><option>QuickBooks purchase / setup</option><option>Sales tax</option><option>Training</option><option>Other</option></select></label>
+   <label class="tag full">Message<textarea id="m" rows="3"></textarea></label>
+  </div>
+  <div class="acts"><button class="btn">Send it</button></div>
+ </form>
+</div></div></section>
+
+<footer class="tag"><div class="wrap">
+ <span>© 2010–<span id="y"></span> FMD Business Solutions Inc.</span>
+ <span><a href="../fmd/shortcuts.html">Shortcuts</a> · <a href="../fmd/calendar.html">Calendar</a> · <a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a></span>
+</div></footer>
+
+<div class="demo"><span>Demo</span><a href="../fmd1/">1</a><a href="../fmd2/">2</a><a class="on" href="../fmd3/">3</a></div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const P=[['Referral fees',.15,'#f0481e'],['Fulfillment fees',.18,'#ff9f1c'],['Refunds',.06,'#8d99ae'],['Advertising',.09,'#2ec4b6'],['Storage & other',.02,'#b5838d'],['Reserve held',.03,'#121212']];
+const $=n=>'$'+Math.round(n).toLocaleString('en-US'),sales=document.getElementById('sales');
+function calc(){const v=+sales.value;document.getElementById('out').textContent=$(v);let net=v;
+ document.getElementById('rows').innerHTML=P.map(p=>{net-=v*p[1];return `<div class="row" style="--c:${p[2]}"><span>${p[0]}</span><span>−${$(v*p[1])}</span></div>`}).join('');
+ const np=net/v;document.getElementById('stackbar').innerHTML=P.map(p=>`<i style="width:${p[1]*100}%;background:${p[2]}"></i>`).join('')+`<i style="width:${np*100}%;background:#ffd23f"></i>`;
+ document.getElementById('net').textContent=$(net)}
+sales.oninput=calc;calc();
+
+const T=[
+['Accounting','ConnectBooks','Amazon to QuickBooks integration. Analyze Amazon fees and charges.','https://connectbooks.com/?fpr=mayer15'],
+['Accounting','taxomate','QuickBooks and Amazon FBA integration.','https://taxomate.com/?via=mayer-drummer'],
+['Accounting','Webgility','QuickBooks integration for online stores.','https://www.webgility.com/'],
+['Accounting','Connex','Syncs orders, customers, inventory and products with QuickBooks Desktop and Online.','http://www.syncwithconnex.com/'],
+['Accounting','TaxJar','E-commerce sales tax reporting and filing.','https://www.taxjar.com/'],
+['Analytics','Sellerboard','Accurate profit analytics for Amazon sellers.','https://sellerboard.com/?partner=00653'],
+['Analytics','Jungle Scout','Sales analytics for every step of selling on Amazon.','https://junglescout.grsm.io/MayerDrummer'],
+['Analytics','Gorilla ROI','Connects Seller Central to Google Sheets and imports your seller data.','https://www.gorillaroi.com/?fpr=mayer87'],
+['Analytics','IO Scout','Product finder, keyword research, listing optimizer and FBA calculator.','http://www.ioscout.io/#a_aid=FMD'],
+['Operations','ShipStation','E-commerce shipping program.','http://mbsy.co/bZRDF'],
+['Operations','Teapplix','Order management.','http://www.teapplix.com/?utm_source=FMDbusiness.com'],
+['Operations','eDesk','Helpdesk for support across multiple marketplaces.','https://www.edesk.com/'],
+['Operations','Share A Refund','Shipment auditing for FedEx and UPS.','https://www.sharearefund.com/?ap_id=fmdbsinc'],
+['Repricers','ChannelMax','Amazon repricer.','http://www.channelmax.net/?utm_source=FMDbusiness.com'],
+['Repricers','Repricer Express','Amazon repricer.','https://www.repricerexpress.com/?utm_source=FMDbusiness.com'],
+['Repricers','Repriceit','Amazon repricer.','http://www.repriceit.com/?utm_source=FMDbusiness.com'],
+['Repricers','Wiser','Repricing for Amazon and eBay.','http://www.wiser.com/?utm_source=FMDbusiness.com'],
+['Repricers','Teikametrics','Amazon repricing and optimization.','https://www.teikametrics.com/'],
+['Feedback','FeedbackWhiz','Repair feedback, improve product reviews and automate high-volume e-mails.','https://www.feedbackwhiz.com/?r=2spp5tt3'],
+['Feedback','FeedbackFive','Feedback and review management.','https://account.ecomengine.com/apps/register/FeedbackFive?ref=5bdbe857-55ac-423c-89c5-aa4cf80ebad5'],
+['Inventory','Goflow','Cloud order, inventory and purchasing management for multi-channel retailers.','https://goo.gl/EswFCu?utm_source=FMDbusiness.com','Mention FMD for special offer'],
+['Inventory','Restock Pro','Create POs and inbound FBA shipments at the touch of a button.','https://restockpro.ecomengine.com/home/signup?ref=070f3de6-8e93-4c67-a15f-f7c665aa8d78','30-day trial, not 14'],
+['Inventory','Ecomdash','Inventory and order management.','https://www.ecomdash.com/?afmc=ez','Code ECOMDASH50: 50% off month one'],
+['Inventory','Inventory Ahead','Everything for e-commerce in one simple program.','https://www.inventoryahead.com/?fp_ref=mayer39'],
+['Inventory','Sellbrite','Multichannel listing and inventory management.','http://www.sellbrite.com/#_l_3z']];
+const cats=['All',...new Set(T.map(t=>t[0]))],fl=document.getElementById('filters'),tl=document.getElementById('tools');let cur='All';
+function draw(){fl.innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" data-c="${c}">${c} <span>${c==='All'?T.length:T.filter(t=>t[0]===c).length}</span></button>`).join('');
+ tl.innerHTML=T.filter(t=>cur==='All'||t[0]===cur).map(t=>`<a class="tool" href="${t[3]}" target="_blank" rel="noopener"><span class="tag"><span>${t[0]}</span><span>↗</span></span><h3>${t[1]}</h3><p>${t[2]}</p>${t[4]?`<span class="tag deal">${t[4]}</span>`:''}</a>`).join('')}
+fl.onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}};draw();
+
+function sendMail(ev){ev.preventDefault();const v=id=>document.getElementById(id).value;
+const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('p')}\nInterested in: ${v('s')}\n\n${v('m')}`;
+location.href='mailto:info@fmdbusiness.com?subject='+encodeURIComponent('Website inquiry: '+v('s'))+'&body='+encodeURIComponent(body);return false}
+</script>
+</body>
+</html>
