@@ -167,6 +167,7 @@ footer a:hover{color:var(--ink)}
   <div class="cap">Workspace</div>
   <a class="on" href="#top">Overview</a>
   <a href="#services">Services <span>9</span></a>
+  <a href="#payroll">Payroll</a>
   <a href="#sellers">E-commerce</a>
   <a href="#quickbooks">Buy QuickBooks <span>4</span></a>
   <a href="#about">About</a>
@@ -221,6 +222,16 @@ footer a:hover{color:var(--ink)}
   <tr><td>Setup &amp; support</td><td>On-site and remote company setup, troubleshooting and custom procedures.</td><td><span class="badge g">QuickBooks</span></td></tr>
   <tr><td>Enterprise &amp; Point of Sale</td><td>QuickBooks Pro, Premier, Enterprise and POS implementations.</td><td><span class="badge g">QuickBooks</span></td></tr>
  </table></div>
+</section>
+
+<section id="payroll">
+ <div class="st"><div><span class="cap">Payroll</span><h2>Payroll, run and filed for you</h2><p>Your people paid correctly every pay period, with the filings handled.</p></div><a class="pill" href="#contact">Ask about payroll →</a></div>
+ <div class="plans">
+  <div class="card plan"><span class="badge a">Each payday</span><h3>Payroll processing</h3><p>Run for every pay period.</p></div>
+  <div class="card plan"><span class="badge a">Taxes</span><h3>Payroll tax filing</h3><p>Prepared and submitted for you.</p></div>
+  <div class="card plan"><span class="badge a">Compliance</span><h3>Unemployment forms</h3><p>Prepared when they are due.</p></div>
+  <div class="card plan"><span class="badge a">People</span><h3>HR management</h3><p>For small businesses without an HR department.</p></div>
+ </div>
 </section>
 
 <section id="sellers">
@@ -302,7 +313,7 @@ document.getElementById('wf').innerHTML=W.map(w=>{const a=Math.min(run,run+w[1])
  `<div class="r t"><span>Deposit to bank</span><div class="track"><i class="p" style="left:0;width:${run/18728.74*100}%"></i></div><span>${f(run)}</span></div>`;
 const links=[...document.querySelectorAll('.side nav a[href^="#"]')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-['services','sellers','quickbooks','about','contact'].forEach(id=>io.observe(document.getElementById(id)));
+['services','payroll','sellers','quickbooks','about','contact'].forEach(id=>io.observe(document.getElementById(id)));
 function sendMail(ev){ev.preventDefault();const v=id=>document.getElementById(id).value;
 const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('p')}\nInterested in: ${v('s')}\n\n${v('m')}`;
 location.href='mailto:info@fmdbusiness.com?subject='+encodeURIComponent('Website inquiry: '+v('s'))+'&body='+encodeURIComponent(body);return false}
