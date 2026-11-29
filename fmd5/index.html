@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FMD Business Solutions | Your books, the way they should look</title>
+<meta name="description" content="Design demo 5 (The Dashboard) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--side:#0e1a16;--side2:#172822;--bg:#eef1ec;--card:#fff;--ink:#101713;--soft:#66706a;--line:#dfe4dd;--green:#0b7a53;--lime:#c4f25c;--red:#c8442f;--amber:#b7791f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.cap{font-family:"Geist Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05}
+
+/* shell */
+.side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);color:#dfe8e2;padding:22px 14px;display:flex;flex-direction:column;z-index:30}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;padding:0 10px 22px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:var(--side);font-style:normal;font-size:.8rem;font-weight:700}
+.side .cap{color:#7f918a;padding:16px 10px 6px}
+.side nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;font-size:.93rem;font-weight:500}
+.side nav a:hover,.side nav a.on{background:var(--side2);color:#fff}
+.side nav a span{font-family:"Geist Mono",monospace;font-size:.68rem;color:#7f918a}
+.side .me{margin-top:auto;background:var(--side2);border-radius:12px;padding:14px}
+.side .me b{display:block;font-weight:600}
+.side .me small{color:#9fb0a9;font-size:.8rem}
+.side .me a{display:block;margin-top:12px;background:var(--lime);color:var(--side);text-align:center;font-weight:600;padding:9px;border-radius:8px;font-size:.9rem}
+main{margin-left:248px}
+.top{position:sticky;top:0;z-index:20;background:rgba(238,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px}
+.crumb{font-size:.9rem;color:var(--soft)}.crumb b{color:var(--ink);font-weight:500}
+.top .r{display:flex;gap:10px;align-items:center}
+.pill{font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink)}
+.pill.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:hover{border-color:var(--ink)}.pill.go:hover{background:var(--green);border-color:var(--green)}
+.page{padding:36px 32px 0;max-width:1180px}
+section{margin-bottom:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.hd h3{font-size:.95rem;letter-spacing:-.01em}
+.badge{font-family:"Geist Mono",monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#e3f4ea;color:var(--green);white-space:nowrap}
+.badge.g{background:#eef0ee;color:var(--soft)}.badge.a{background:#fbf0d9;color:var(--amber)}
+
+/* hero */
+.hello{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:26px}
+.hello h1{font-size:clamp(2.2rem,4.6vw,3.7rem);max-width:17ch}
+.hello h1 em{font-style:normal;color:var(--green)}
+.hello p{color:var(--soft);font-size:1.08rem;max-width:56ch;margin-top:14px}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:16px 18px}
+.kpi b{display:block;font-size:1.7rem;font-weight:600;letter-spacing:-.03em;margin:8px 0 4px}
+.kpi small{font-size:.82rem;color:var(--soft)}
+.kpi .ok{color:var(--green);font-weight:600}
+.chart{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.bars{display:flex;align-items:flex-end;gap:10px;padding:22px 18px 8px;flex:1;min-height:210px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:100%}
+.bars i{display:block;border-radius:4px 4px 0 0;background:var(--green)}
+.bars i.e{background:#cfd8d2;border-radius:0}
+.bars span{font-family:"Geist Mono",monospace;font-size:.62rem;color:var(--soft);text-align:center;padding-top:6px}
+.legend{display:flex;gap:18px;padding:0 18px 16px;font-size:.8rem;color:var(--soft)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--green)}
+.legend i.e{background:#cfd8d2}
+.todo{grid-column:1/-1}
+.todo li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:.92rem}
+.todo li:last-child{border-bottom:0}
+.todo li:before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.todo li span:first-child{flex:1}
+.sample{margin-top:10px;font-size:.8rem;color:var(--soft)}
+
+/* section titles */
+.st{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.st h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.st p{color:var(--soft);max-width:48ch;margin-top:6px}
+
+/* services table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:10px 18px;border-bottom:1px solid var(--line);font-weight:400}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#f7f9f6}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+.tbl td:nth-child(2){color:var(--soft)}
+.tbl td:last-child{text-align:right}
+
+/* sellers */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.wf{padding:8px 18px 16px}
+.wf .r{display:grid;grid-template-columns:150px 1fr 84px;gap:12px;align-items:center;padding:7px 0;font-size:.88rem}
+.wf .track{height:16px;background:#f0f3ef;border-radius:4px;position:relative}
+.wf .track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--red)}
+.wf .track i.p{background:var(--green)}
+.wf .r span:last-child{text-align:right}
+.wf .r.t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:600}
+.feat{padding:6px 18px 10px}
+.feat div{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.feat div:last-child{border:0}
+.feat b{display:block}
+.feat span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 18px}
+.chips span{font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan{padding:18px}
+.plan h3{font-size:1.1rem;margin-top:10px}
+.plan .now{font-size:2rem;font-weight:600;letter-spacing:-.04em;margin-top:14px}
+.plan .now small{font-size:.85rem;font-weight:400;color:var(--soft);letter-spacing:0}
+.plan s{color:var(--soft);font-size:.85rem}
+.plan p{font-size:.86rem;color:var(--soft);margin-top:10px}
+.plan.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.plan.dark p,.plan.dark s,.plan.dark .now small{color:#9fb0a9}
+.plan.dark .badge{background:var(--lime);color:var(--side)}
+
+/* about */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px}
+.av{width:92px;height:92px;border-radius:50%;background:var(--side);color:var(--lime);display:grid;place-items:center;font-size:1.7rem;font-weight:600}
+.prof h3{font-size:1.5rem}
+.prof p{margin-top:10px;color:#3c4640;max-width:64ch}
+.prof .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+
+/* contact */
+.ticket{display:grid;grid-template-columns:1fr 300px}
+form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-right:1px solid var(--line)}
+form label{font-size:.82rem;font-weight:500}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;font:inherit;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f8faf7;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:-1px;background:#fff}
+.reach{padding:20px}
+.reach dt{margin-top:14px}.reach dt:first-child{margin-top:0}
+.reach dd{font-weight:500}
+.reach a:hover{color:var(--green)}
+
+footer{padding:22px 32px 90px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--ink)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--side);color:#fff;font-size:.8rem;padding:9px 14px;border-radius:10px;z-index:50;display:flex;gap:10px}
+.demo a{opacity:.55}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:1000px){
+ .side{position:sticky;top:0;inset:auto;width:auto;flex-direction:row;align-items:center;padding:10px 14px;gap:8px;overflow-x:auto}
+ .logo{padding:0 8px 0 0}.side .cap,.side .me,.side nav a span{display:none}
+ .side nav{display:flex;gap:2px;white-space:nowrap}
+ main{margin-left:0}.top{position:static;padding:0 18px}.crumb{display:none}.top .r{width:100%;justify-content:space-between}
+ html{scroll-padding-top:60px}
+ .page{padding:26px 18px 0}
+ .hello{grid-template-columns:1fr}
+ .dash{grid-template-columns:1fr 1fr}
+ .two,.ticket{grid-template-columns:1fr}
+ form{border-right:0;border-bottom:1px solid var(--line)}
+ .plans{grid-template-columns:1fr 1fr}
+ .tbl th{display:none}.tbl td{display:block;padding:2px 18px;border:0;text-align:left!important}.tbl td:first-child{padding-top:14px}.tbl td:last-child{padding-bottom:14px;border-bottom:1px solid var(--line)}
+ footer{padding:22px 18px 90px}
+}
+@media(max-width:560px){.dash,.plans{grid-template-columns:1fr}.chart{grid-column:auto}.wf .r{grid-template-columns:104px 1fr 72px;font-size:.8rem}form{grid-template-columns:1fr}.prof{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<aside class="side">
+ <a class="logo" href="#top"><i>F</i>FMD Business</a>
+ <nav>
+  <div class="cap">Workspace</div>
+  <a class="on" href="#top">Overview</a>
+  <a href="#services">Services <span>9</span></a>
+  <a href="#sellers">E-commerce</a>
+  <a href="#quickbooks">Buy QuickBooks <span>4</span></a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <div class="cap">Library</div>
+  <a href="../fmd/ecommerce.html">Seller tools</a>
+  <a href="../fmd/resources.html">Resources &amp; forms</a>
+  <a href="../fmd/shortcuts.html">Shortcuts</a>
+  <a href="../fmd/calendar.html">Calendar</a>
+ </nav>
+ <div class="me"><b>Free consultation</b><small>Mon–Thu, 9 AM – 6 PM</small><a href="tel:+18453161100">(845) 316-1100</a></div>
+</aside>
+
+<main>
+<div class="top"><span class="crumb">FMD Business Solutions / <b>Overview</b></span><div class="r"><a class="pill" href="tel:+18453161100">(845) 316-1100</a><a class="pill go" href="#contact">Book a consultation</a></div></div>
+
+<div class="page" id="top">
+
+<section>
+ <div class="hello"><div>
+  <span class="cap">Bookkeeping · Payroll · QuickBooks · since 2010</span>
+  <h1 style="margin-top:10px">This is what your books <em>should look like.</em></h1>
+  <p>Reconciled, current, and filed on time. FMD Business Solutions does the bookkeeping, payroll and tax filings for small businesses and online sellers, so opening QuickBooks stops being stressful.</p>
+ </div></div>
+ <div class="dash">
+  <div class="card kpi"><span class="cap">Bank accounts</span><b>Reconciled</b><small><span class="ok">●</span> Through last month-end</small></div>
+  <div class="card kpi"><span class="cap">Payroll</span><b>On time</b><small><span class="ok">●</span> Taxes filed with each run</small></div>
+  <div class="card chart"><div class="hd"><h3>Profit &amp; loss, last 6 months</h3><span class="badge g">Sample data</span></div><div class="bars" id="bars"></div><div class="legend"><span><i></i>Net income</span><span><i class="e"></i>Expenses</span></div></div>
+  <div class="card kpi"><span class="cap">Sales tax</span><b>Filed</b><small><span class="ok">●</span> All jurisdictions</small></div>
+  <div class="card kpi"><span class="cap">Uncategorized</span><b class="mono">0</b><small>Transactions waiting</small></div>
+  <div class="card todo"><div class="hd"><h3>Handled for you this month</h3><span class="badge">Done</span></div><ul>
+   <li><span>Bank and credit card reconciliations</span><span class="cap">Books</span></li>
+   <li><span>Payroll processed and payroll taxes filed</span><span class="cap">Payroll</span></li>
+   <li><span>Marketplace settlements booked</span><span class="cap">E-com</span></li>
+   <li><span>Financial statements delivered</span><span class="cap">Reports</span></li>
+  </ul></div>
+ </div>
+ <p class="sample">An illustration of a client's month with FMD, not a live account.</p>
+</section>
+
+<section id="services">
+ <div class="st"><div><span class="cap">Services</span><h2>Everything the back office needs</h2></div></div>
+ <div class="card"><table class="tbl">
+  <tr><th class="cap">Service</th><th class="cap">What it covers</th><th class="cap" style="text-align:right">Area</th></tr>
+  <tr><td>Monthly bookkeeping</td><td>Write-up services and books that are always ready for your accountant or lender.</td><td><span class="badge">Books</span></td></tr>
+  <tr><td>Bank &amp; card reconciliation</td><td>Every account matched each month, so errors are caught early.</td><td><span class="badge">Books</span></td></tr>
+  <tr><td>Financial statements</td><td>Profit and loss, balance sheet and cash-flow reporting.</td><td><span class="badge">Books</span></td></tr>
+  <tr><td>Payroll services</td><td>Payroll, direct deposit, payroll tax filings and unemployment forms.</td><td><span class="badge a">Payroll</span></td></tr>
+  <tr><td>HR for small business</td><td>Human-resources management for teams without an HR department.</td><td><span class="badge a">Payroll</span></td></tr>
+  <tr><td>Sales &amp; income tax</td><td>Sales tax filing and income tax preparation.</td><td><span class="badge a">Tax</span></td></tr>
+  <tr><td>QuickBooks training</td><td>Group or one-on-one, beginner to advanced. Also Excel, Word and Outlook.</td><td><span class="badge g">QuickBooks</span></td></tr>
+  <tr><td>Setup &amp; support</td><td>On-site and remote company setup, troubleshooting and custom procedures.</td><td><span class="badge g">QuickBooks</span></td></tr>
+  <tr><td>Enterprise &amp; Point of Sale</td><td>QuickBooks Pro, Premier, Enterprise and POS implementations.</td><td><span class="badge g">QuickBooks</span></td></tr>
+ </table></div>
+</section>
+
+<section id="sellers">
+ <div class="st"><div><span class="cap">E-commerce</span><h2>Built for Amazon, eBay &amp; Walmart sellers</h2><p>One deposit, many moving parts. We book each one where it belongs.</p></div><a class="pill" href="../fmd/ecommerce.html">Recommended seller tools →</a></div>
+ <div class="two">
+  <div class="card"><div class="hd"><h3>One settlement, taken apart</h3><span class="badge g">Sample data</span></div><div class="wf mono" id="wf"></div></div>
+  <div class="card"><div class="hd"><h3>What we do</h3></div>
+   <div class="feat">
+    <div><b>Settlement reconciliation</b><span>Amazon, eBay/PayPal, Walmart and more.</span></div>
+    <div><b>SKU-level profitability</b><span>Fees, cost of goods and refunds tracked properly.</span></div>
+    <div><b>Sales tax compliance</b><span>For multi-state online sales.</span></div>
+    <div><b>Integrations</b><span>We know the tools that connect your store to QuickBooks.</span></div>
+   </div>
+   <div class="chips"><span>Webgility</span><span>Connex</span><span>taxomate</span><span>TaxJar</span><span>ShipStation</span><span>Sellerboard</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="quickbooks">
+ <div class="st"><div><span class="cap">Purchase QuickBooks</span><h2>Reseller pricing, with setup included</h2><p>FMD is an Intuit Premier Reseller. Buy through us and the people who sold it set it up.</p></div></div>
+ <div class="plans">
+  <div class="card plan"><span class="badge">30% off · 12 mo</span><h3>Online Essentials</h3><div class="now">$52.50<small> /mo</small></div><s>$75/mo</s><p>For small teams getting organized.</p></div>
+  <div class="card plan"><span class="badge">30% off · 12 mo</span><h3>Online Plus</h3><div class="now">$80.50<small> /mo</small></div><s>$115/mo</s><p>Inventory and project tracking.</p></div>
+  <div class="card plan"><span class="badge">30% off · 12 mo</span><h3>Online Advanced</h3><div class="now">$192.50<small> /mo</small></div><s>$275/mo</s><p>Advanced reporting and workflows.</p></div>
+  <div class="card plan dark"><span class="badge">Year one</span><h3>Enterprise</h3><div class="now">12.5–20%<small> off</small></div><s style="text-decoration:none">Off list price</s><p>For inventory-heavy operations. Consultants: ask about our referral bonus.</p></div>
+ </div>
+ <p class="sample">Pricing follows Intuit promotions and is subject to change. Contact us to confirm current offers.</p>
+</section>
+
+<section id="about">
+ <div class="st"><div><span class="cap">About</span><h2>Who is behind the numbers</h2></div></div>
+ <div class="card prof">
+  <div class="av" aria-hidden="true">MD</div>
+  <div>
+   <h3>Mayer Drummer</h3>
+   <p>Certified QuickBooks ProAdvisor and founder of FMD Business Solutions. Mayer has taught thousands of students and business owners through online webinars, and has given live seminars across the Tri-State Area, including at the Borough of Manhattan Community College.</p>
+   <p>The firm serves clients worldwide, on-site and remote, with company setup, training, support and procedures customized to each business.</p>
+   <div class="badges"><span class="badge">Intuit Premier Reseller</span><span class="badge">ProAdvisor: QuickBooks</span><span class="badge">Advanced</span><span class="badge">Enterprise</span><span class="badge">Point of Sale</span><a class="badge g" href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="st"><div><span class="cap">Contact</span><h2>Open a conversation</h2><p>The first one is free.</p></div></div>
+ <div class="card ticket">
+  <form onsubmit="return sendMail(event)">
+   <label>Name<input id="n" required autocomplete="name"></label>
+   <label>Company<input id="c" autocomplete="organization"></label>
+   <label>E-mail<input id="e" type="email" required autocomplete="email"></label>
+   <label>Phone<input id="p" type="tel" autocomplete="tel"></label>
+   <label class="full">Topic<select id="s"><option>Bookkeeping</option><option>Payroll</option><option>QuickBooks purchase / setup</option><option>E-commerce accounting</option><option>Tax filing</option><option>Training</option><option>Other</option></select></label>
+   <label class="full">Message<textarea id="m" rows="4"></textarea></label>
+   <div class="full"><button class="pill go">Send message</button></div>
+  </form>
+  <dl class="reach">
+   <dt class="cap">Phone</dt><dd><a href="tel:+18453161100">(845) 316-1100</a></dd>
+   <dt class="cap">E-mail</dt><dd><a href="mailto:info@fmdbusiness.com">info@fmdbusiness.com</a></dd>
+   <dt class="cap">Office</dt><dd>6 Leipnik Way<br>Monroe, NY 10950</dd>
+   <dt class="cap">Hours</dt><dd>Mon–Thu, 9 AM – 6 PM</dd>
+  </dl>
+ </div>
+</section>
+</div>
+
+<footer><span>© 2010–<span id="y"></span> FMD Business Solutions Inc.</span><span><a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">LinkedIn</a></span></footer>
+</main>
+
+<div class="demo"><span>Demo</span><a href="../fmd1/">1</a><a href="../fmd2/">2</a><a href="../fmd3/">3</a><a href="../fmd4/">4</a><a class="on" href="../fmd5/">5</a></div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const now=new Date(),mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const B=[[38,22],[41,25],[36,27],[44,30],[42,34],[45,39]];
+document.getElementById('bars').innerHTML=B.map((b,i)=>`<div><i style="height:${b[1]}%"></i><i class="e" style="height:${b[0]}%"></i><span>${mn[(now.getMonth()-6+i+12)%12]}</span></div>`).join('');
+const W=[['Gross sales',18640,1],['Referral fees',-2796],['Fulfillment fees',-3112.4],['Refunds',-941.18],['Reimbursements',88.74,1],['Reserve held',-600]];
+const f=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2});let run=0;
+document.getElementById('wf').innerHTML=W.map(w=>{const a=Math.min(run,run+w[1]),l=a/18728.74*100,wd=Math.max(Math.abs(w[1])/18728.74*100,.8);run+=w[1];
+ return `<div class="r"><span>${w[0]}</span><div class="track"><i class="${w[2]?'p':''}" style="left:${l}%;width:${wd}%"></i></div><span>${f(w[1])}</span></div>`}).join('')+
+ `<div class="r t"><span>Deposit to bank</span><div class="track"><i class="p" style="left:0;width:${run/18728.74*100}%"></i></div><span>${f(run)}</span></div>`;
+const links=[...document.querySelectorAll('.side nav a[href^="#"]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+['services','sellers','quickbooks','about','contact'].forEach(id=>io.observe(document.getElementById(id)));
+function sendMail(ev){ev.preventDefault();const v=id=>document.getElementById(id).value;
+const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('p')}\nInterested in: ${v('s')}\n\n${v('m')}`;
+location.href='mailto:info@fmdbusiness.com?subject='+encodeURIComponent('Website inquiry: '+v('s'))+'&body='+encodeURIComponent(body);return false}
+</script>
+</body>
+</html>
