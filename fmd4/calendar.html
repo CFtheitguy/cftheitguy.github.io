@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calendar | FMD Business Solutions</title>
+<meta name="description" content="Design demo 4 (The Annual Report) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0c0c0c;--soft:#6b6b6b;--line:#0c0c0c;--hair:#dcdcdc;--blue:#1438e0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;font-size:18px;line-height:1.45;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.sm{font-size:.82rem;font-weight:500}
+.soft{color:var(--soft)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:.98}
+h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+section{padding:0 0 120px}
+.rule{border-top:2px solid var(--line);padding-top:14px;margin-bottom:56px;display:flex;justify-content:space-between}
+.link{border-bottom:2px solid var(--ink);padding-bottom:2px;font-weight:600}
+.link:hover{color:var(--blue);border-color:var(--blue)}
+
+header{position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-weight:700;letter-spacing:-.02em}
+.brand i{display:inline-block;width:11px;height:11px;background:var(--blue);margin-right:10px}
+header nav{display:flex;gap:30px}
+header nav a:hover{color:var(--blue)}
+
+.hero{padding:90px 0 110px}
+.hero h1{grid-column:1/-1;font-size:clamp(3.3rem,11.5vw,10.5rem);letter-spacing:-.055em;line-height:.88}
+.hero h1 span{color:var(--blue)}
+.hero .a{grid-column:1/5;margin-top:70px}
+.hero .b{grid-column:7/13;margin-top:70px;font-size:1.5rem;line-height:1.3;letter-spacing:-.015em}
+.hero .b p+p{margin-top:28px;font-size:1rem;letter-spacing:0}
+.hero .b .link{margin-right:26px}
+
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line)}
+.fig{padding:18px 20px 0 0}
+.fig+.fig{border-left:1px solid var(--hair);padding-left:20px}
+.fig b{display:block;font-weight:600;font-size:clamp(2.6rem,6vw,5.4rem);letter-spacing:-.05em;line-height:1;margin-top:38px}
+.fig p{margin-top:8px;max-width:22ch}
+
+.svc{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}
+.svc div{border-top:1px solid var(--line);padding:16px 0 46px;display:grid;grid-template-columns:44px 1fr}
+.svc h3{font-size:1.45rem;letter-spacing:-.025em;line-height:1.1}
+.svc p{grid-column:2;margin-top:10px;color:var(--soft);font-size:.98rem;max-width:30ch}
+.svc span{color:var(--blue);font-weight:600;font-size:.82rem;padding-top:6px}
+
+.blue{background:var(--blue);color:#fff;padding:90px 0 100px;margin-bottom:120px}
+.blue .rule{border-color:#fff}
+.blue h2{grid-column:1/8}
+.blue .txt{grid-column:9/13;font-size:1.1rem;align-self:end}
+.blue .txt .link{border-color:#fff;display:inline-block;margin-top:22px}.blue .txt .link:hover{color:#fff;opacity:.7}
+.flow{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:80px}
+.flow div{border-top:1px solid rgba(255,255,255,.6);padding-top:14px}
+.flow b{display:block;font-size:1.5rem;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:30px 0 10px}
+.flow p{font-size:.98rem;opacity:.85}
+
+.ptab{grid-column:1/-1;width:100%;border-collapse:collapse}
+.ptab th{text-align:left;font-size:.82rem;font-weight:500;color:var(--soft);padding:0 0 12px;border-bottom:1px solid var(--line)}
+.ptab td{padding:26px 0;border-bottom:1px solid var(--hair);vertical-align:baseline}
+.ptab .n{font-size:1.7rem;font-weight:600;letter-spacing:-.03em}
+.ptab .p{font-size:2.4rem;font-weight:600;letter-spacing:-.045em;text-align:right;white-space:nowrap}
+.ptab .p small{font-size:.9rem;font-weight:500;letter-spacing:0;color:var(--soft)}
+.ptab .l{text-align:right;color:var(--soft);text-decoration:line-through}
+.ptab th.r{text-align:right}
+.note{grid-column:1/-1;margin-top:16px}
+
+.about h2{grid-column:1/7}
+.about .txt{grid-column:7/13;font-size:1.25rem;line-height:1.4;letter-spacing:-.01em}
+.about .txt p+p{margin-top:22px}
+.certs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:80px}
+.certs div{border-top:1px solid var(--line);padding-top:12px}
+.certs b{display:block;font-size:1.2rem;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+
+.contact h2{grid-column:1/-1;font-size:clamp(2.8rem,8.5vw,8rem);letter-spacing:-.055em;line-height:.9}
+.contact h2 a{color:var(--blue)}
+.contact h2 a:hover{color:var(--ink)}
+.cinfo{grid-column:1/5;margin-top:70px}
+.cinfo dt{font-size:.82rem;color:var(--soft);margin-top:20px}
+.cinfo dd{font-size:1.15rem;font-weight:500}
+form{grid-column:7/13;margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+form label{display:block;font-size:.82rem;color:var(--soft);margin-top:20px}
+form .full{grid-column:1/-1}
+form input,form select,form textarea{width:100%;font:inherit;font-size:1.1rem;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:8px 0;background:transparent;border-radius:0}
+form input:focus,form select:focus,form textarea:focus{outline:0;border-bottom:2px solid var(--blue)}
+button{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;padding:18px 34px;margin-top:30px;cursor:pointer;justify-self:start}
+button:hover{background:var(--blue)}
+
+footer{border-top:2px solid var(--line);padding:16px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a:hover{color:var(--blue)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;font-size:.8rem;padding:9px 14px;z-index:50;display:flex;flex-wrap:wrap;max-width:calc(100vw - 32px);gap:10px}
+.demo a{opacity:.55}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:900px){
+ body{font-size:17px}.wrap{padding:0 20px}
+ header nav{display:none}
+ .hero{padding:56px 0 70px}
+ .hero .a,.hero .b,#payroll h2,#payroll .ptxt,.blue h2,.blue .txt,.about h2,.about .txt,.cinfo,form{grid-column:1/-1}
+ .hero .a{margin-top:40px}.hero .b{margin-top:28px;font-size:1.25rem}.blue .txt,#payroll .ptxt{margin-top:28px}.about .txt{margin-top:28px}
+ .figs,.flow,.certs{grid-template-columns:1fr 1fr}
+ .fig:nth-child(3){border-left:0;padding-left:0}.fig{padding-bottom:26px}.fig b{margin-top:16px}
+ .flow div,.certs div{margin-bottom:34px}
+ .svc{grid-template-columns:1fr}.svc div{padding-bottom:28px}
+ section{padding-bottom:80px}.blue{padding:60px 0;margin-bottom:80px}
+ .ptab th{display:none}.ptab td{display:block;padding:2px 0;border:0;text-align:left!important}.ptab tr{display:block;padding:22px 0;border-bottom:1px solid var(--hair)}
+ form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tools .hero{min-height:0;padding-bottom:5vh}.tools .services{padding-top:7vh;padding-bottom:7vh}
+h3 a:hover,td a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.deal{display:block;font-style:normal;font-weight:600;margin-top:4px}
+[hidden]{display:none!important}
+.kwrap{grid-column:5/13;text-align:left;text-transform:none}
+.keys{width:100%;border-collapse:collapse;text-align:left;text-transform:none;margin:6px 0 30px;font-size:.92em}
+.keys td{padding:11px 0;border-bottom:1px solid rgba(128,128,128,.3);vertical-align:top}
+.keys td:first-child{width:38%;padding-right:18px}
+.keys kbd{font:inherit;font-weight:600;font-size:.94em;white-space:nowrap;border:1px solid currentColor;border-radius:6px;padding:1px 7px;background:transparent;color:inherit;box-shadow:none;min-width:0}
+.ksub{font:inherit;font-weight:600;font-size:.92em;opacity:.75;margin:26px 0 2px;text-align:left;text-transform:none;letter-spacing:0}
+.knote{font-size:.9em;opacity:.75;margin:10px 0;text-align:left;text-transform:none}
+.ksearch{display:block;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:10px 0;margin:0 0 30px;width:min(420px,100%);outline:0;grid-column:5/9;text-transform:none}
+.ksearch::placeholder{color:inherit;opacity:.5}
+.cal{display:block;width:100%;height:680px;border:0;background:#fff;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap sm">
+ <a class="brand" href="./"><i></i>FMD Business Solutions Inc.</a>
+ <nav><a href="./#services">Services</a><a href="./#payroll">Payroll</a><a href="./#sellers">E-commerce</a><a href="./#quickbooks">QuickBooks</a><a href="./#about">About</a><a href="resources.html">Resources</a><a href="./#contact">Contact</a></nav>
+ <a href="tel:+18453161100">(845) 316-1100</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap grid">
+ <h1>Classes &amp;<br><span>events.</span></h1>
+ <p class="a sm soft">Calendar<br>FMD Business Solutions</p>
+ <div class="b"><p>Webinars, training sessions and important dates.</p><p><a class="link" href="./">Back to home</a><a class="link" href="./#contact">Free consultation</a></p></div>
+</div></section>
+<section><div class="wrap"><div class="rule sm"><span>01</span><span>Calendar</span></div><iframe class="cal" src="https://calendar.google.com/calendar/embed?src=oh3478rur08i2io30grk1il9m4%40group.calendar.google.com&amp;ctz=America%2FNew_York" title="FMD Business Solutions calendar" loading="lazy"></iframe></div></section>
+<footer class="sm"><div class="wrap">
+ <span>© 2010–<span id="y"></span> FMD Business Solutions Inc.</span>
+ <span class="soft"><a href="shortcuts.html">Keyboard shortcuts</a> &nbsp; <a href="calendar.html">Calendar</a> &nbsp; <a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a></span>
+</div></footer>
+
+<div class="demo"><span>Demo</span><a href="../fmd1/calendar.html">1</a><a href="../fmd2/calendar.html">2</a><a href="../fmd3/calendar.html">3</a><a class="on" href="../fmd4/calendar.html">4</a><a href="../fmd5/calendar.html">5</a><a href="../fmd6/calendar.html">6</a><a href="../fmd7/calendar.html">7</a><a href="../fmd8/calendar.html">8</a><a href="../fmd9/calendar.html">9</a><a href="../fmd10/calendar.html">10</a><a href="../fmd11/calendar.html">11</a><a href="../fmd12/calendar.html">12</a><a href="../fmd13/calendar.html">13</a><a href="../fmd14/calendar.html">14</a><a href="../fmd15/calendar.html">15</a></div>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

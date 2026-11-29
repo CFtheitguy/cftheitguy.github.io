@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Keyboard Shortcuts | FMD Business Solutions</title>
+<meta name="description" content="Design demo 5 (The Dashboard) for FMD Business Solutions Inc.">
+<link rel="icon" href="../fmd/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--side:#0e1a16;--side2:#172822;--bg:#eef1ec;--card:#fff;--ink:#101713;--soft:#66706a;--line:#dfe4dd;--green:#0b7a53;--lime:#c4f25c;--red:#c8442f;--amber:#b7791f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.cap{font-family:"Geist Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05}
+
+/* shell */
+.side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);color:#dfe8e2;padding:22px 14px;display:flex;flex-direction:column;z-index:30}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;padding:0 10px 22px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:var(--side);font-style:normal;font-size:.8rem;font-weight:700}
+.side .cap{color:#7f918a;padding:16px 10px 6px}
+.side nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;font-size:.93rem;font-weight:500}
+.side nav a:hover,.side nav a.on{background:var(--side2);color:#fff}
+.side nav a span{font-family:"Geist Mono",monospace;font-size:.68rem;color:#7f918a}
+.side .me{margin-top:auto;background:var(--side2);border-radius:12px;padding:14px}
+.side .me b{display:block;font-weight:600}
+.side .me small{color:#9fb0a9;font-size:.8rem}
+.side .me a{display:block;margin-top:12px;background:var(--lime);color:var(--side);text-align:center;font-weight:600;padding:9px;border-radius:8px;font-size:.9rem}
+main{margin-left:248px}
+.top{position:sticky;top:0;z-index:20;background:rgba(238,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px}
+.crumb{font-size:.9rem;color:var(--soft)}.crumb b{color:var(--ink);font-weight:500}
+.top .r{display:flex;gap:10px;align-items:center}
+.pill{font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink)}
+.pill.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:hover{border-color:var(--ink)}.pill.go:hover{background:var(--green);border-color:var(--green)}
+.page{padding:36px 32px 0;max-width:1180px}
+section{margin-bottom:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.hd h3{font-size:.95rem;letter-spacing:-.01em}
+.badge{font-family:"Geist Mono",monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#e3f4ea;color:var(--green);white-space:nowrap}
+.badge.g{background:#eef0ee;color:var(--soft)}.badge.a{background:#fbf0d9;color:var(--amber)}
+
+/* hero */
+.hello{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:26px}
+.hello h1{font-size:clamp(2.2rem,4.6vw,3.7rem);max-width:17ch}
+.hello h1 em{font-style:normal;color:var(--green)}
+.hello p{color:var(--soft);font-size:1.08rem;max-width:56ch;margin-top:14px}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:16px 18px}
+.kpi b{display:block;font-size:1.7rem;font-weight:600;letter-spacing:-.03em;margin:8px 0 4px}
+.kpi small{font-size:.82rem;color:var(--soft)}
+.kpi .ok{color:var(--green);font-weight:600}
+.chart{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.bars{display:flex;align-items:flex-end;gap:10px;padding:22px 18px 8px;flex:1;min-height:210px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:100%}
+.bars i{display:block;border-radius:4px 4px 0 0;background:var(--green)}
+.bars i.e{background:#cfd8d2;border-radius:0}
+.bars span{font-family:"Geist Mono",monospace;font-size:.62rem;color:var(--soft);text-align:center;padding-top:6px}
+.legend{display:flex;gap:18px;padding:0 18px 16px;font-size:.8rem;color:var(--soft)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--green)}
+.legend i.e{background:#cfd8d2}
+.todo{grid-column:1/-1}
+.todo li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:.92rem}
+.todo li:last-child{border-bottom:0}
+.todo li:before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.todo li span:first-child{flex:1}
+.sample{margin-top:10px;font-size:.8rem;color:var(--soft)}
+
+/* section titles */
+.st{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.st h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.st p{color:var(--soft);max-width:48ch;margin-top:6px}
+
+/* services table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:10px 18px;border-bottom:1px solid var(--line);font-weight:400}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#f7f9f6}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+.tbl td:nth-child(2){color:var(--soft)}
+.tbl td:last-child{text-align:right}
+
+/* sellers */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.wf{padding:8px 18px 16px}
+.wf .r{display:grid;grid-template-columns:150px 1fr 84px;gap:12px;align-items:center;padding:7px 0;font-size:.88rem}
+.wf .track{height:16px;background:#f0f3ef;border-radius:4px;position:relative}
+.wf .track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--red)}
+.wf .track i.p{background:var(--green)}
+.wf .r span:last-child{text-align:right}
+.wf .r.t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:600}
+.feat{padding:6px 18px 10px}
+.feat div{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.feat div:last-child{border:0}
+.feat b{display:block}
+.feat span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 18px}
+.chips span{font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan{padding:18px}
+.plan h3{font-size:1.1rem;margin-top:10px}
+.plan .now{font-size:2rem;font-weight:600;letter-spacing:-.04em;margin-top:14px}
+.plan .now small{font-size:.85rem;font-weight:400;color:var(--soft);letter-spacing:0}
+.plan s{color:var(--soft);font-size:.85rem}
+.plan p{font-size:.86rem;color:var(--soft);margin-top:10px}
+.plan.dark{background:var(--side);color:#fff;border-color:var(--side)}
+.plan.dark p,.plan.dark s,.plan.dark .now small{color:#9fb0a9}
+.plan.dark .badge{background:var(--lime);color:var(--side)}
+
+/* about */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:22px}
+.av{width:92px;height:92px;border-radius:50%;background:var(--side);color:var(--lime);display:grid;place-items:center;font-size:1.7rem;font-weight:600}
+.prof h3{font-size:1.5rem}
+.prof p{margin-top:10px;color:#3c4640;max-width:64ch}
+.prof .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+
+/* contact */
+.ticket{display:grid;grid-template-columns:1fr 300px}
+form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-right:1px solid var(--line)}
+form label{font-size:.82rem;font-weight:500}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;font:inherit;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f8faf7;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:-1px;background:#fff}
+.reach{padding:20px}
+.reach dt{margin-top:14px}.reach dt:first-child{margin-top:0}
+.reach dd{font-weight:500}
+.reach a:hover{color:var(--green)}
+
+footer{padding:22px 32px 90px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--ink)}
+.demo{position:fixed;right:16px;bottom:16px;background:var(--side);color:#fff;font-size:.8rem;padding:9px 14px;border-radius:10px;z-index:50;display:flex;flex-wrap:wrap;max-width:calc(100vw - 32px);gap:10px}
+.demo a{opacity:.55}.demo a.on,.demo a:hover{opacity:1;text-decoration:underline}
+
+@media(max-width:1000px){
+ .side{position:sticky;top:0;inset:auto;width:auto;flex-direction:row;align-items:center;padding:10px 14px;gap:8px;overflow-x:auto}
+ .logo{padding:0 8px 0 0}.side .cap,.side .me,.side nav a span{display:none}
+ .side nav{display:flex;gap:2px;white-space:nowrap}
+ main{margin-left:0}.top{position:static;padding:0 18px}.crumb{display:none}.top .r{width:100%;justify-content:space-between}
+ html{scroll-padding-top:60px}
+ .page{padding:26px 18px 0}
+ .hello{grid-template-columns:1fr}
+ .dash{grid-template-columns:1fr 1fr}
+ .two,.ticket{grid-template-columns:1fr}
+ form{border-right:0;border-bottom:1px solid var(--line)}
+ .plans{grid-template-columns:1fr 1fr}
+ .tbl th{display:none}.tbl td{display:block;padding:2px 18px;border:0;text-align:left!important}.tbl td:first-child{padding-top:14px}.tbl td:last-child{padding-bottom:14px;border-bottom:1px solid var(--line)}
+ footer{padding:22px 18px 90px}
+}
+@media(max-width:560px){.dash,.plans{grid-template-columns:1fr}.chart{grid-column:auto}.wf .r{grid-template-columns:104px 1fr 72px;font-size:.8rem}form{grid-template-columns:1fr}.prof{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tools .hero{min-height:0;padding-bottom:5vh}.tools .services{padding-top:7vh;padding-bottom:7vh}
+h3 a:hover,td a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.deal{display:block;font-style:normal;font-weight:600;margin-top:4px}
+[hidden]{display:none!important}
+.kwrap{grid-column:5/13;text-align:left;text-transform:none}
+.keys{width:100%;border-collapse:collapse;text-align:left;text-transform:none;margin:6px 0 30px;font-size:.92em}
+.keys td{padding:11px 0;border-bottom:1px solid rgba(128,128,128,.3);vertical-align:top}
+.keys td:first-child{width:38%;padding-right:18px}
+.keys kbd{font:inherit;font-weight:600;font-size:.94em;white-space:nowrap;border:1px solid currentColor;border-radius:6px;padding:1px 7px;background:transparent;color:inherit;box-shadow:none;min-width:0}
+.ksub{font:inherit;font-weight:600;font-size:.92em;opacity:.75;margin:26px 0 2px;text-align:left;text-transform:none;letter-spacing:0}
+.knote{font-size:.9em;opacity:.75;margin:10px 0;text-align:left;text-transform:none}
+.ksearch{display:block;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:10px 0;margin:0 0 30px;width:min(420px,100%);outline:0;grid-column:5/9;text-transform:none}
+.ksearch::placeholder{color:inherit;opacity:.5}
+.cal{display:block;width:100%;height:680px;border:0;background:#fff;border-radius:8px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+ <a class="logo" href="./"><i>F</i>FMD Business</a>
+ <nav>
+  <div class="cap">Workspace</div>
+  <a href="./">Overview</a>
+  <a href="./#services">Services <span>9</span></a>
+  <a href="./#payroll">Payroll</a>
+  <a href="./#sellers">E-commerce</a>
+  <a href="./#quickbooks">Buy QuickBooks <span>4</span></a>
+  <a href="./#about">About</a>
+  <a href="./#contact">Contact</a>
+  <div class="cap">Library</div>
+  <a href="tools.html">Seller tools</a>
+  <a href="resources.html">Resources &amp; forms</a>
+  <a class="on" href="shortcuts.html">Shortcuts</a>
+  <a href="calendar.html">Calendar</a>
+ </nav>
+ <div class="me"><b>Free consultation</b><small>Mon–Thu, 9 AM – 6 PM</small><a href="tel:+18453161100">(845) 316-1100</a></div>
+</aside>
+
+<main>
+<div class="top"><span class="crumb">FMD Business Solutions / <b>Keyboard Shortcuts</b></span><div class="r"><a class="pill" href="tel:+18453161100">(845) 316-1100</a><a class="pill go" href="./#contact">Book a consultation</a></div></div>
+
+<div class="page" id="top">
+<section>
+ <div class="hello"><div><span class="cap">Work faster</span><h1 style="margin-top:10px">Keyboard <em>shortcuts</em></h1><p>QuickBooks Desktop, QuickBooks Online and Windows.</p></div></div>
+ <input class="ksearch" id="q" type="search" placeholder="Search shortcuts" aria-label="Search shortcuts"></section>
+<section class="kcat"><div class="st"><div><h2>QuickBooks Desktop: Dates &amp; Navigation</h2></div></div><div class="card" style="padding:6px 18px 0"><h4 class="ksub">All Date-Related shortcuts</h4><table class="keys"><tr><td><kbd>Y</kbd></td><td>First day of the Year</td></tr><tr><td><kbd>R</kbd></td><td>Last day of the yeaR</td></tr><tr><td><kbd>M</kbd></td><td>First day of the Month</td></tr><tr><td><kbd>H</kbd></td><td>Last day of the montH</td></tr><tr><td><kbd>T</kbd></td><td>Today</td></tr><tr><td><kbd>W</kbd></td><td>First day of the Week</td></tr><tr><td><kbd>K</kbd></td><td>Last day of the weeK</td></tr><tr><td><kbd>+</kbd></td><td>Next day</td></tr><tr><td><kbd>-</kbd></td><td>Prior day</td></tr></table><h4 class="ksub">Navigational shortcuts</h4><table class="keys"><tr><td><kbd>Down arrow</kbd></td><td>Move DOWN a line</td></tr><tr><td><kbd>Up arrow</kbd></td><td>Move UP a line</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd></td><td>Show important QuickBooks data</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>2</kbd></td><td>Turn on QBWIN.LOG</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Chart of Accounts</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td><td>Copy text to Clipboard</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Delete transaction – item</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>Edit</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Find</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td><td>Go to another account register</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>H</kbd></td><td>Get transaction History</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td><td>Create Invoice</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>Customers, Jobs</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>L/Down arrow</kbd></td><td>List</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>M</kbd></td><td>Memorize</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>New transaction</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>COpy transaction in register</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Print</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Q</kbd></td><td>Quick Report from List</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd></td><td>Go to transaction Register</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>T</kbd></td><td>Recall memorized Transaction</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>Use item on list</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Paste text from clipboard</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>W</kbd></td><td>Write checks</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>X</kbd></td><td>Cut text to clipboard</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>DisplaY transaction journal</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Drill down report/undo last change</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>&gt;</kbd></td><td>Next word in field (right arrow)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>&lt;</kbd></td><td>Prior word in field (left arrow)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Down arrow</kbd></td><td>Scroll through list while in form</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Up arrow</kbd></td><td>Scroll through list while in form</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Left arrow</kbd></td><td>Prior word in field</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Right arrow</kbd></td><td>Next word in field</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Del</kbd></td><td>Delete line</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Record Entry</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Page up</kbd></td><td>First item/list (prior month/register)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Page down</kbd></td><td>Last item/list (next month/register)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>F1</kbd></td><td>Hide/show cue cards</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>F6</kbd></td><td>Next Window</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Ins</kbd></td><td>Insert line</td></tr><tr><td><kbd>End</kbd></td><td>End of field</td></tr><tr><td><kbd>End</kbd> <kbd>End</kbd></td><td>End of transaction</td></tr><tr><td><kbd>End</kbd> <kbd>End</kbd> <kbd>End</kbd></td><td>Record transaction, default</td></tr><tr><td><kbd>Esc</kbd></td><td>Cancel edit, close window</td></tr><tr><td><kbd>Home</kbd></td><td>Beginning of field</td></tr><tr><td><kbd>Home</kbd> <kbd>Home</kbd></td><td>Beginning of transaction</td></tr><tr><td><kbd>Home</kbd> <kbd>Home</kbd> <kbd>Home</kbd></td><td>Beginning of register</td></tr><tr><td><kbd>Page down</kbd></td><td>Scroll DOWN a page</td></tr><tr><td><kbd>Page up</kbd></td><td>Scroll UP a page</td></tr><tr><td><kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Move to prior field</td></tr><tr><td><kbd>Shift</kbd></td><td>Center open window</td></tr><tr><td><kbd>Tab</kbd></td><td>Move to next field (or Enter)</td></tr><tr><td><kbd>Alt</kbd> + <kbd>F4</kbd></td><td>Exit program</td></tr><tr><td><kbd>Diamond</kbd></td><td>Move list item, make sub-item</td></tr><tr><td><kbd>Escape</kbd></td><td>Cancel entry or close window</td></tr><tr><td><kbd>Space bar</kbd></td><td>Mark or unmark check boxes</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>QuickBooks Online: Quick Reference</h2></div></div><div class="card" style="padding:6px 18px 0"><h4 class="ksub">Pages</h4><table class="keys"><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd></td><td>Invoice</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd></td><td>Check</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd></td><td>Estimate</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd></td><td>Expense</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd></td><td>Receive Payment</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td><td>Clients</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd></td><td>Vendors</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd></td><td>Chart of Accounts</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td><td>Lists</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd></td><td>Help</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd></td><td>Search Transactions</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd></td><td>Focus the left menu</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>?</kbd></td><td>Keyboard Shortcuts List</td></tr></table><h4 class="ksub">Transactions</h4><table class="keys"><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd></td><td>Exit transaction view</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td><td>Cancel out</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></td><td>Save and New</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd></td><td>Save and Close</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd></td><td>Save and Send</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Print</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>QuickBooks Online: Full List</h2></div></div><div class="card" style="padding:6px 18px 0"><h4 class="ksub">General</h4><table class="keys"><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd></td><td>Invoice</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></td><td>My Integrations</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd></td><td>Check</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd></td><td>Estimate</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd></td><td>Expense</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd></td><td>Receive payment</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd></td><td>Journal entry</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td><td>Clients</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd></td><td>Run payroll</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd></td><td>Vendors</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd></td><td>Chart of accounts</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td><td>Lists</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd></td><td>Help</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd></td><td>Global search</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd></td><td>Banking</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>`</kbd></td><td>Homepage</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd></td><td>Create bill</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Q</kbd></td><td>Create bank deposit</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>-</kbd></td><td>Open timesheet</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Y</kbd></td><td>Pay bills</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>.</kbd></td><td>Full screen mode</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>? or /</kbd></td><td>Company ID &amp; keyboard shortcuts</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>&lt;</kbd></td><td>Advanced settings</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Enter</kbd></td><td>Register</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd></td><td>CC Credit</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>&#x27;</kbd></td><td>Sales Receipt</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd></td><td>Purchase Order</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Z</kbd></td><td>Reconcile</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>;</kbd></td><td>fullSearch/txnSearch</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>[</kbd></td><td>Credit memo</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>]</kbd></td><td>Vendor credit</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>\</kbd></td><td>Reclassify transactions</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>↑</kbd></td><td>Open all bookmarks in new tabs</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Meta</kbd> + <kbd>+</kbd></td><td>Open New+ menu</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Meta</kbd> + <kbd>*</kbd></td><td>Open Settings menu</td></tr></table><h4 class="ksub">Bank Transactions</h4><table class="keys"><tr><td><kbd>Alt</kbd> + <kbd>]</kbd></td><td>Select next bank account</td></tr><tr><td><kbd>Alt</kbd> + <kbd>[</kbd></td><td>Select previous bank account</td></tr><tr><td><kbd>Alt</kbd> + <kbd>F</kbd></td><td>Search transactions</td></tr><tr><td><kbd>Alt</kbd> + <kbd>↑</kbd></td><td>Go to the first item or move to previous transaction</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Enter</kbd></td><td>Post transaction</td></tr><tr><td><kbd>Alt</kbd> + <kbd>K</kbd></td><td>Create rule for the selected transaction</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Z</kbd></td><td>Undo post transaction</td></tr><tr><td><kbd>Alt</kbd> + <kbd>↓</kbd></td><td>Move to next transaction</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Enter</kbd></td><td>Batch post</td></tr><tr><td><kbd>Alt</kbd> + <kbd>E</kbd></td><td>Batch edit</td></tr><tr><td><kbd>Alt</kbd> + <kbd>X</kbd></td><td>Batch exclude</td></tr><tr><td><kbd>Alt</kbd> + <kbd>R</kbd></td><td>Batch request more info</td></tr><tr><td><kbd>Alt</kbd> + <kbd>B</kbd></td><td>Refresh bank transactions</td></tr><tr><td><kbd>Alt</kbd> + <kbd>N</kbd></td><td>Switch between Pending and Posted</td></tr><tr><td><kbd>Alt</kbd> + <kbd>T</kbd></td><td>Split transaction</td></tr><tr><td><kbd>Alt</kbd> + <kbd>C</kbd></td><td>Direct focus to Category</td></tr><tr><td><kbd>Alt</kbd> + <kbd>P</kbd></td><td>Direct focus to From/To</td></tr><tr><td><kbd>Alt</kbd> + <kbd>→</kbd></td><td>Open transaction overlay</td></tr><tr><td><kbd>Alt</kbd> + <kbd>←</kbd></td><td>Close transaction overlay</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Y</kbd></td><td>Categorization history</td></tr><tr><td><kbd>Alt</kbd> + <kbd>.</kbd></td><td>Toggle between match and categorize</td></tr></table><h4 class="ksub">Transaction Forms</h4><table class="keys"><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd></td><td>Exit transaction view</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></td><td>Cancel out</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></td><td>Save and new</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd></td><td>Save and close</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd></td><td>Save and send</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Print</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd></td><td>Open transaction history</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Y</kbd></td><td>Open transaction journal</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>N</kbd></td><td>Add a new transaction line</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>K</kbd></td><td>Delete selected transaction line</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td><td>Copy selected row(s)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>X</kbd></td><td>Cut selected row(s)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Paste selected row(s)</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>Jump to Edit</td></tr></table><h4 class="ksub">Lists</h4><table class="keys"><tr><td><kbd>Alt</kbd> + <kbd>N</kbd></td><td>Create new list item</td></tr><tr><td><kbd>Alt</kbd> + <kbd>E</kbd></td><td>Edit list item</td></tr><tr><td><kbd>Alt</kbd> + <kbd>D</kbd></td><td>Delete list item</td></tr><tr><td><kbd>Alt</kbd> + <kbd>↑</kbd></td><td>Go to first list item</td></tr><tr><td><kbd>Alt</kbd> + <kbd>↓</kbd></td><td>Go to last list item</td></tr><tr><td><kbd>Alt</kbd> + <kbd>R</kbd></td><td>Open register</td></tr><tr><td><kbd>Alt</kbd> + <kbd>T</kbd></td><td>Run a Quick Report</td></tr></table><h4 class="ksub">Reports</h4><table class="keys"><tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd></td><td>Customize report</td></tr></table><h4 class="ksub">Accountant</h4><table class="keys"><tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd></td><td>Open Client switcher</td></tr><tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>Open client notes drawer</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Windows system key combinations</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>F1</kbd></td><td>Help</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>ESC</kbd></td><td>Open Start menu</td></tr><tr><td><kbd>ALT</kbd> + <kbd>TAB</kbd></td><td>Switch between open programs</td></tr><tr><td><kbd>ALT</kbd> + <kbd>F4</kbd></td><td>Quit program</td></tr><tr><td><kbd>SHIFT</kbd> + <kbd>DELETE</kbd></td><td>Delete item permanently</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>L</kbd></td><td>Lock the computer (without using CTRL+ALT+DELETE)</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Windows program key combinations</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>CTRL</kbd> + <kbd>C</kbd></td><td>Copy</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>X</kbd></td><td>Cut</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>V</kbd></td><td>Paste</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>B</kbd></td><td>Bold</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>U</kbd></td><td>Underline</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>I</kbd></td><td>Italic</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>General keyboard-only commands</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>F1</kbd></td><td>Starts Windows Help</td></tr><tr><td><kbd>F10</kbd></td><td>Activates menu bar options</td></tr></table><p class="knote">SHIFT+F10 Opens a shortcut menu for the selected item (this is the same as right-clicking an object</p><table class="keys"><tr><td><kbd>CTRL</kbd> + <kbd>ESC</kbd></td><td>Opens the Start menu (use the ARROW keys to select an item)</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>ESC or ESC</kbd></td><td>Selects the Start button (press TAB to select the taskbar, or press SHIFT+F10 for a context menu)</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>ESC</kbd></td><td>Opens Windows Task Manager</td></tr><tr><td><kbd>ALT</kbd> + <kbd>DOWN ARROW</kbd></td><td>Opens a drop-down list box</td></tr><tr><td><kbd>ALT</kbd> + <kbd>TAB</kbd></td><td>Switch to another running program (hold down the ALT key and then press the TAB key to view the task-switching window)</td></tr><tr><td><kbd>SHIFT</kbd></td><td>Press and hold down the SHIFT key while you insert a CD-ROM to bypass the automatic-run feature</td></tr><tr><td><kbd>ALT</kbd> + <kbd>SPACE</kbd></td><td>Displays the main window&#x27;s System menu (from the System menu, you can restore, move, resize, minimize, maximize, or close the window)</td></tr><tr><td><kbd>ALT</kbd> + <kbd>- (ALT</kbd> + <kbd>hyphen)</kbd></td><td>Displays the Multiple Document Interface (MDI) child window&#x27;s System menu (from the MDI child window&#x27;s System menu, you can restore, move, resize, minimize, maximize, or close the child window)</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>TAB</kbd></td><td>Switch to the next child window of a Multiple Document Interface (MDI) program</td></tr><tr><td><kbd>ALT</kbd> + <kbd>underlined letter in menu</kbd></td><td>Opens the menu</td></tr><tr><td><kbd>ALT</kbd> + <kbd>F4</kbd></td><td>Closes the current window</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>F4</kbd></td><td>Closes the current Multiple Document Interface (MDI) window</td></tr><tr><td><kbd>ALT</kbd> + <kbd>F6</kbd></td><td>Switch between multiple windows in the same program (for example, when the Notepad Find dialog box is displayed, ALT+F6 switches between the Find dialog box and the main Notepad window)</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Shell objects and general folder/Windows Explorer shortcuts</h2></div></div><div class="card" style="padding:6px 18px 0"><h4 class="ksub">For a selected object:</h4><table class="keys"><tr><td><kbd>F2</kbd></td><td>Rename object</td></tr><tr><td><kbd>F3</kbd></td><td>Find all files</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>X</kbd></td><td>Cut</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>C</kbd></td><td>Copy</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>V</kbd></td><td>Paste</td></tr><tr><td><kbd>SHIFT</kbd> + <kbd>DELETE</kbd></td><td>Delete selection immediately, without moving the item to the Recycle Bin</td></tr><tr><td><kbd>ALT</kbd> + <kbd>ENTER</kbd></td><td>Open the properties for the selected object</td></tr></table><h4 class="ksub">To copy a file</h4><p class="knote">Press and hold down the CTRL key while you drag the file to another folder.</p><h4 class="ksub">To create a shortcut</h4><p class="knote">Press and hold down CTRL+SHIFT while you drag a file to the desktop or a folder.</p></div></section>
+<section class="kcat"><div class="st"><div><h2>General folder/shortcut control</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>F4</kbd></td><td>Selects the Go To A Different Folder box and moves down the entries in the box (if the toolbar is active in Windows Explorer)</td></tr><tr><td><kbd>F5</kbd></td><td>Refreshes the current window.</td></tr><tr><td><kbd>F6</kbd></td><td>Moves among panes in Windows Explorer</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>G</kbd></td><td>Opens the Go To Folder tool (in Windows 95 Windows Explorer only)</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>Z</kbd></td><td>Undo the last command</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>A</kbd></td><td>Select all the items in the current window</td></tr><tr><td><kbd>BACKSPACE</kbd></td><td>Switch to the parent folder</td></tr><tr><td><kbd>SHIFT</kbd> + <kbd>click</kbd> + <kbd>Close button</kbd></td><td>For folders, close the current folder plus all parent folders</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Windows Explorer tree control</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>Numeric Keypad *</kbd></td><td>Expands everything under the current selection</td></tr><tr><td><kbd>Numeric Keypad +</kbd></td><td>Expands the current selection</td></tr><tr><td><kbd>Numeric Keypad -</kbd></td><td>Collapses the current selection.</td></tr><tr><td><kbd>RIGHT ARROW</kbd></td><td>Expands the current selection if it is not expanded, otherwise goes to the first child</td></tr><tr><td><kbd>LEFT ARROW</kbd></td><td>Collapses the current selection if it is expanded, otherwise goes to the parent</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Properties control</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>CTRL</kbd> + <kbd>TAB/CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>TAB</kbd></td><td>Move through the property tabs</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Accessibility shortcuts</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>Press SHIFT five times</kbd></td><td>Toggles StickyKeys on and off</td></tr></table><p class="knote">Press down and hold the right SHIFT key for eight seconds: Toggles FilterKeys on and off</p><p class="knote">Press down and hold the NUM LOCK key for five seconds: Toggles ToggleKeys on and off</p><table class="keys"><tr><td><kbd>Left ALT</kbd> + <kbd>left SHIFT</kbd> + <kbd>NUM LOCK</kbd></td><td>Toggles MouseKeys on and off</td></tr><tr><td><kbd>Left ALT</kbd> + <kbd>left SHIFT</kbd> + <kbd>PRINT SCREEN</kbd></td><td>Toggles high contrast on and off</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Microsoft Natural Keyboard keys</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>Windows Logo</kbd></td><td>Start menu</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>R</kbd></td><td>Run dialog box</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>M</kbd></td><td>Minimize all</td></tr><tr><td><kbd>SHIFT</kbd> + <kbd>Windows Logo</kbd> + <kbd>M</kbd></td><td>Undo minimize all</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>F1</kbd></td><td>Help</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>E</kbd></td><td>Windows Explorer</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>F</kbd></td><td>Find files or folders</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>D</kbd></td><td>Minimizes all open windows and displays the desktop</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>Windows Logo</kbd> + <kbd>F</kbd></td><td>Find computer</td></tr><tr><td><kbd>CTRL</kbd> + <kbd>Windows Logo</kbd> + <kbd>TAB</kbd></td><td>Moves focus from Start, to the Quick Launch toolbar, to the system tray (use RIGHT ARROW or LEFT ARROW to move focus to items on the Quick Launch toolbar and the system tray)</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>TAB</kbd></td><td>Cycle through taskbar buttons</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>Break</kbd></td><td>System Properties dialog box</td></tr><tr><td><kbd>Application key</kbd></td><td>Displays a shortcut menu for the selected item</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Microsoft Natural Keyboard with IntelliType software installed</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>Windows Logo</kbd> + <kbd>L</kbd></td><td>Log off Windows</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>P</kbd></td><td>Starts Print Manager</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>C</kbd></td><td>Opens Control Panel</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>V</kbd></td><td>Starts Clipboard</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>K</kbd></td><td>Opens Keyboard Properties dialog box</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>I</kbd></td><td>Opens Mouse Properties dialog box</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>A</kbd></td><td>Starts Accessibility Options (if installed)</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>SPACEBAR</kbd></td><td>Displays the list of Microsoft IntelliType shortcut keys</td></tr><tr><td><kbd>Windows Logo</kbd> + <kbd>S</kbd></td><td>Toggles CAPS LOCK on and off</td></tr></table></div></section>
+<section class="kcat"><div class="st"><div><h2>Dialog box keyboard commands</h2></div></div><div class="card" style="padding:6px 18px 0"><table class="keys"><tr><td><kbd>TAB</kbd></td><td>Move to the next control in the dialog box</td></tr><tr><td><kbd>SHIFT</kbd> + <kbd>TAB</kbd></td><td>Move to the previous control in the dialog box</td></tr><tr><td><kbd>SPACEBAR</kbd></td><td>If the current control is a button, this clicks the button. If the current control is a check box, this toggles the check box. If the current control is an option, this selects the option.</td></tr><tr><td><kbd>ENTER</kbd></td><td>Equivalent to clicking the selected button (the button with the outline)</td></tr><tr><td><kbd>ESC</kbd></td><td>Equivalent to clicking the Cancel button</td></tr></table><p class="knote">ALT+underlined letter in dialog box item: Move to the corresponding item</p></div></section>
+</div>
+<footer><span>© 2010–<span id="y"></span> FMD Business Solutions Inc.</span><span><a href="https://www.facebook.com/fmdbusiness/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/mayerdrummer/" target="_blank" rel="noopener">LinkedIn</a></span></footer>
+</main>
+
+<div class="demo"><span>Demo</span><a href="../fmd1/shortcuts.html">1</a><a href="../fmd2/shortcuts.html">2</a><a href="../fmd3/shortcuts.html">3</a><a href="../fmd4/shortcuts.html">4</a><a class="on" href="../fmd5/shortcuts.html">5</a><a href="../fmd6/shortcuts.html">6</a><a href="../fmd7/shortcuts.html">7</a><a href="../fmd8/shortcuts.html">8</a><a href="../fmd9/shortcuts.html">9</a><a href="../fmd10/shortcuts.html">10</a><a href="../fmd11/shortcuts.html">11</a><a href="../fmd12/shortcuts.html">12</a><a href="../fmd13/shortcuts.html">13</a><a href="../fmd14/shortcuts.html">14</a><a href="../fmd15/shortcuts.html">15</a></div>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();const q=document.getElementById('q');q.oninput=()=>{const t=q.value.trim().toLowerCase();document.querySelectorAll('.kcat').forEach(c=>{let any=false;c.querySelectorAll('tr').forEach(r=>{const s=!t||r.textContent.toLowerCase().includes(t);r.hidden=!s;any=any||s});c.hidden=!any})};</script>
+</body>
+</html>
