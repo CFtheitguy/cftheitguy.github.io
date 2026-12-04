@@ -1,15 +1,10 @@
 {
  "source": "Freddie Mac Primary Mortgage Market Survey (via FRED)",
- "asOf": "2026-11-25",
+ "asOf": "2026-12-03",
  "rate30": 7.21,
- "rate15": 6.54,
- "checked": "2026-12-03T15:07:03Z",
+ "rate15": 6.5,
+ "checked": "2026-12-04T20:56:11Z",
  "history": [
-  {
-   "date": "2025-12-04",
-   "rate30": 6.19,
-   "rate15": 5.44
-  },
   {
    "date": "2025-12-11",
    "rate30": 6.22,
@@ -264,6 +259,11 @@
    "date": "2026-11-25",
    "rate30": 7.21,
    "rate15": 6.54
+  },
+  {
+   "date": "2026-12-03",
+   "rate30": 7.21,
+   "rate15": 6.5
   }
  ]
 }
