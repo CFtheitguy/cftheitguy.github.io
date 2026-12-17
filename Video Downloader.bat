@@ -49,10 +49,18 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b
 )
-".venv\Scripts\python.exe" -m pip install --upgrade pip yt-dlp termcolor
+".venv\Scripts\python.exe" -m pip install --upgrade pip termcolor
 
 :run
+rem YouTube needs Deno (a JavaScript runtime) for yt-dlp to work
+deno --version >nul 2>nul
+if errorlevel 1 if not exist "%UserProfile%\.deno\bin\deno.exe" if not exist "%LocalAppData%\Microsoft\WinGet\Links\deno.exe" (
+  echo Installing Deno, needed for YouTube...
+  winget install -e --id DenoLand.Deno --source winget --accept-package-agreements --accept-source-agreements
+)
+echo Checking for yt-dlp updates...
+".venv\Scripts\python.exe" -m pip install --upgrade --quiet "yt-dlp[default]"
 rem pick up FFmpeg if it was just installed in this window
-set "PATH=%PATH%;%LocalAppData%\Microsoft\WinGet\Links"
+set "PATH=%PATH%;%LocalAppData%\Microsoft\WinGet\Links;%UserProfile%\.deno\bin"
 ".venv\Scripts\python.exe" web-ripper.py
 pause

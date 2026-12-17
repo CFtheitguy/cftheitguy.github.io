@@ -4,6 +4,7 @@ Paste a video link, pick Video or Audio, and the finished file downloads
 through the browser. Runs only on this computer; nothing is exposed online.
 """
 import json
+import re
 import os
 import shutil
 import sys
@@ -96,8 +97,14 @@ def run_job(job_id, url, kind):
         opts["format"] = "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"
         opts["merge_output_format"] = "mp4"
     try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            ydl.download([url])
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                ydl.download([url])
+        except Exception:
+            # YouTube sometimes refuses one player client; retry with others
+            opts["extractor_args"] = {"youtube": {"player_client": ["tv", "web_safari", "mweb", "android_vr"]}}
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                ydl.download([url])
         files = [os.path.join(tmp, n) for n in os.listdir(tmp)]
         files = [p for p in files if os.path.isfile(p) and not p.endswith((".part", ".ytdl"))]
         if not files:
@@ -105,7 +112,7 @@ def run_job(job_id, url, kind):
         path = max(files, key=os.path.getsize)
         job.update(status="done", file=path, name=os.path.basename(path))
     except Exception as e:  # report any failure to the page
-        job.update(status="error", error=str(e).replace("\x1b", "")[:300])
+        job.update(status="error", error=re.sub(r"\x1b\[[0-9;]*m", "", str(e))[:300])
 
 
 class Handler(BaseHTTPRequestHandler):
