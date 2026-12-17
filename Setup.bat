@@ -6,7 +6,7 @@ echo === YouTube Ripper setup ===
 where python >nul 2>nul
 if errorlevel 1 (
   echo Installing Python 3.12...
-  winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
+  winget install -e --id Python.Python.3.12 --source winget --scope user --accept-package-agreements --accept-source-agreements
   echo.
   echo Python was installed. Close this window and run Setup.bat again.
   pause
@@ -16,7 +16,7 @@ if errorlevel 1 (
 where ffmpeg >nul 2>nul
 if errorlevel 1 (
   echo Installing FFmpeg...
-  winget install -e --id Gyan.FFmpeg --accept-package-agreements --accept-source-agreements
+  winget install -e --id Gyan.FFmpeg --source winget --accept-package-agreements --accept-source-agreements
 )
 
 if not exist ".venv\Scripts\python.exe" (
