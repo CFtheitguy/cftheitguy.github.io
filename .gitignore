@@ -1,0 +1,6 @@
+.venv/
+downloads-audio/
+downloads-video/
+downloads-stream/
+__pycache__/
+*.exe
