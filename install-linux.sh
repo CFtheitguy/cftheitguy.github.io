@@ -21,7 +21,7 @@ if ! command -v deno >/dev/null 2>&1 && [ ! -x "$HOME/.deno/bin/deno" ]; then
   esac
   mkdir -p "$HOME/.deno/bin"
   tmp="$(mktemp -d)"
-  curl -fsSL -o "$tmp/deno.zip" "https://github.com/denoland/deno/releases/latest/download/deno-${DENO_ARCH}-unknown-linux-gnu.zip"
+  curl -fL --progress-bar --connect-timeout 20 -o "$tmp/deno.zip" "https://github.com/denoland/deno/releases/latest/download/deno-${DENO_ARCH}-unknown-linux-gnu.zip"
   unzip -q -o "$tmp/deno.zip" -d "$HOME/.deno/bin"
   chmod +x "$HOME/.deno/bin/deno"
   rm -rf "$tmp"
