@@ -6,6 +6,9 @@ Based on [noarche/youtube-ripper](https://github.com/noarche/youtube-ripper) (GP
 2. If it had to install Python, close the window and run `Setup.bat` again.
 3. Double-click `Run_ripper.bat`. Files land in `downloads-video`, `downloads-audio` and `downloads-stream`.
 
+Paste-a-link page:
+- Double-click `Video Downloader.bat`. A page opens in your browser: paste a link, pick Video or Audio, click Download, and the file arrives in your browser's Downloads. Keep the black window open while you use it.
+
 Other launchers:
 - `Run_ripper URL LIST.bat` downloads every URL in `URL_LIST.txt` (one per line).
 - `Run_ripperTor.bat` routes through Tor; Tor Browser must be open (port 9150).
