@@ -112,7 +112,7 @@ def run_job(job_id, url, kind):
         path = max(files, key=os.path.getsize)
         job.update(status="done", file=path, name=os.path.basename(path))
     except Exception as e:  # report any failure to the page
-        job.update(status="error", error=re.sub(r"\x1b\[[0-9;]*m", "", str(e))[:300])
+        job.update(status="error", error=re.sub(r"\x1b?\[[0-9;]*m", "", str(e))[:300])
 
 
 class Handler(BaseHTTPRequestHandler):
