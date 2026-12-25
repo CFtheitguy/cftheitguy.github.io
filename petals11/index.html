@@ -45,5 +45,6 @@ header{position:fixed;z-index:3;top:0;left:0;right:0;height:76px;display:flex;ju
 document.getElementById('nt').onclick=()=>to(1);document.getElementById('pv').onclick=()=>to(-1);
 document.querySelectorAll('a[href="#ask"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();k.at(-1).scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}));
 h.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.target.closest('.q')){h.style.scrollSnapType='none';h.scrollBy({left:e.deltaY,behavior:'instant'});e.preventDefault()}},{passive:false})}</script>
+<script src="../petals/switch.js"></script>
 </body>
 </html>

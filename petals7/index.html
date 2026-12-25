@@ -58,5 +58,6 @@ const draw=()=>{$('n').textContent=list.size;$('em').hidden=list.size>0;$('sty')
 document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{list.has(b.dataset.k)?list.delete(b.dataset.k):list.set(b.dataset.k,b.dataset.t);draw()});
 $('li').onclick=e=>{if(e.target.dataset.r){list.delete(e.target.dataset.r);draw()}};$('open').onclick=()=>$('dl').showModal();$('x').onclick=()=>$('dl').close();
 document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar button').forEach(o=>o.setAttribute('aria-pressed',o===b));document.querySelectorAll('.g li').forEach(l=>l.hidden=b.textContent!=='All'&&l.dataset.c!==b.textContent)})}</script>
+<script src="../petals/switch.js"></script>
 </body>
 </html>
