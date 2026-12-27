@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petals Floral Designs | Florist in Monsey, NY</title>
+<meta name="description" content="Petals Floral Designs creates bouquets, table flowers and event florals in Monsey, New York.">
+<!-- Preview only: delete the next line when the site goes live on its own domain -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="../petals/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}h1,h2,h3{text-wrap:balance}p{max-width:62ch}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,select,textarea{font-size:max(16px,1em)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.f .fw{grid-column:1/-1}.f label{font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 13px;border:1px solid var(--fl,#999);background:var(--fb,#fff);color:var(--fi,inherit);border-radius:var(--fr,0);font-weight:400;font-size:17px}
+.f button,.sen button{min-height:54px;padding:0 28px;border:0;background:var(--bb,#000);color:var(--bi,#fff);border-radius:var(--br,0);font-weight:600;font-size:18px}
+.sen p:first-child{line-height:1.9;max-width:none}.sen input,.sen select{border:0;border-bottom:2px solid currentColor;background:transparent;border-radius:0;padding:2px 4px;width:9.5em;max-width:100%}.sen .long{width:15em}.sen option{color:#111;background:#fff;font-size:16px}.sen ::placeholder{color:inherit;opacity:.72}.sen,.sen p{max-width:100%}.sen button{margin-top:28px}
+.fst{font-size:15px}.sen .fst{margin-top:14px}
+@media(max-width:520px){.f{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{background:#fff;color:#10231c;font:17px/1.5 "Schibsted Grotesk",sans-serif}h1,h2{font-weight:900;letter-spacing:-.04em;line-height:.95}
+.w{display:grid;grid-template-columns:1fr 1.25fr;min-height:100svh}.l{position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:32px 4vw 11vh;background:#111}.l img{position:absolute;inset:0;opacity:.82}.l>*{position:relative}.l h1{font-size:clamp(50px,6.6vw,104px);text-shadow:0 2px 30px #0007}.l b{font-size:26px}
+.c{padding:32px 4vw 11vh;display:flex;flex-direction:column}.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.ch h2{font-size:clamp(28px,3.4vw,48px)}.ch button{width:48px;height:48px;border-radius:50%;border:2px solid;background:#fff;font-size:20px}.ch button:disabled{opacity:.25}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1}.cg span{font-weight:600;font-size:15px;padding:4px 0}.cg button{border:0;background:#eef3ef;border-radius:10px;text-align:left;padding:8px;font-weight:600;min-height:52px;font-size:18px}.cg button:hover:enabled{background:#ffd9e1}.cg button:disabled{background:none;color:#8a938e}.cg button[aria-pressed=true]{background:#e2335d;color:#fff}.cg .sh{background:#dcead9}.kk{margin-top:14px;font-size:15px}
+.as{background:#e2335d;color:#10231c;padding:7vw 5vw}.as>div{max-width:860px;margin:auto}.as h2{font-size:clamp(38px,6vw,80px);margin-bottom:26px;color:#fff}.f{background:#fff;padding:clamp(18px,3vw,36px);border-radius:20px;--fl:#7b8a83;--fr:10px;--bb:#10231c;--br:10px}footer{padding:32px 5vw;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+@media(max-width:860px){.w{grid-template-columns:minmax(0,1fr)}.l{min-height:60svh;padding:22px 20px 26px}.c{padding:24px 16px 48px}.cg{gap:4px}.cg button{padding:6px;font-size:16px;text-align:center}}
+</style>
+</head>
+<body>
+<main><section class="w"><div class="l"><img src="../petals/img/tuliplean.jpg" alt="Red and cream tulips leaning in a glass vase" style="object-position:80% 50%"><b>Petals</b><div><h1>Pick a day. We'll bring the flowers to life.</h1><p>Floral design in Monsey, New York</p></div></div><div class="c"><div class="ch"><button id="pv" aria-label="Previous month">&larr;</button><h2 id="mo" aria-live="polite"></h2><button id="nx" aria-label="Next month">&rarr;</button></div><div class="cg" id="cg"></div><p class="kk">Fridays are shaded, for Shabbos flowers. Choose a date to start your request.</p></div></section><section class="as" id="ask"><div><h2 id="hd">When do you need them?</h2><form data-req class="f">
+<label for="r-occ">Occasion<select id="r-occ" name="Occasion"><option>Shabbos or Yom Tov</option><option>Wedding or simcha</option><option>Gift bouquet</option><option>Home or office</option><option>Something else</option></select></label>
+<label for="r-date">Date needed<input id="r-date" name="Date needed" type="date" required></label>
+<label for="r-name">Your name<input id="r-name" name="Name" autocomplete="name" required></label>
+<label for="r-phone">Phone<input id="r-phone" name="Phone" type="tel" autocomplete="tel" required></label>
+<label for="r-bud" class="fw">Budget (optional)<input id="r-bud" name="Budget"></label>
+<label for="r-msg" class="fw">Colors, flowers, anything else (optional)<textarea id="r-msg" name="Notes" rows="3"></textarea></label>
+<button class="fw">Write my email</button>
+<p class="fw fst" role="status">This opens an email with your details filled in, ready to send.</p>
+</form></div></section></main><footer><span>Petals Floral Designs, Monsey, New York</span><a href="mailto:info@petalsfloraldesigns.com">info@petalsfloraldesigns.com</a></footer>
+<script src="../petals/request.js"></script>
+<script src="../petals/switch.js"></script>
+<script>{const $=i=>document.getElementById(i),t=new Date();t.setHours(0,0,0,0);const s=new Date(t);s.setDate(s.getDate()+7);let v=new Date(s.getFullYear(),s.getMonth(),1),pick='';
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const draw=()=>{$('mo').textContent=v.toLocaleDateString('en-US',{month:'long',year:'numeric'});$('pv').disabled=v<=t;let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(v.getDay());for(let d=new Date(v);d.getMonth()===v.getMonth();d.setDate(d.getDate()+1))h+=`<button data-d="${iso(d)}" class="${d.getDay()===5?'sh':''}" aria-label="${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}" aria-pressed="${iso(d)===pick}" ${d<t?'disabled':''}>${d.getDate()}</button>`;$('cg').innerHTML=h};
+$('pv').onclick=()=>{v.setMonth(v.getMonth()-1);draw()};$('nx').onclick=()=>{v.setMonth(v.getMonth()+1);draw()};
+$('cg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;pick=b.dataset.d;$('r-date').value=pick;const[y,m,d]=pick.split('-');$('hd').textContent='Flowers for '+new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});draw();$('ask').scrollIntoView()};draw()}</script>
+</body>
+</html>
