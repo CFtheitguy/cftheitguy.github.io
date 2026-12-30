@@ -31,10 +31,15 @@
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 15000);
     try {
-      var res = await fetch('https://api.pwnedpasswords.com/range/' + hash.slice(0, 5), {
-        headers: { 'Add-Padding': 'true' },   // hides the real size of the answer
-        credentials: 'omit', signal: ctl.signal
-      });
+      var url = 'https://api.pwnedpasswords.com/range/' + hash.slice(0, 5), res;
+      try {
+        // Add-Padding hides the real size of the answer from anyone watching the network.
+        res = await fetch(url, { headers: { 'Add-Padding': 'true' }, credentials: 'omit', signal: ctl.signal });
+      } catch (e) {
+        if (ctl.signal.aborted) throw e;
+        // Some networks reject the extra header. Ask again without it; still only 5 characters are sent.
+        res = await fetch(url, { credentials: 'omit', signal: ctl.signal });
+      }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var lines = (await res.text()).trim().split(/\r?\n/);
       // Never call a password safe on the strength of an answer that isn't the real list.

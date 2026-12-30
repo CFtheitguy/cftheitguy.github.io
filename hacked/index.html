@@ -99,6 +99,15 @@ img{max-width:100%;display:block}
 .tip h2{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
 .tip p{font-size:.8rem;line-height:1.65;opacity:.8}
 
+.more-title{font-size:1.15rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:64px}
+.more-sub{font-size:.88rem;color:rgba(0,0,0,.62);margin:6px 0 20px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{display:block;border-radius:20px;padding:24px 22px;border:1px solid rgba(10,10,10,.12);background:#fff;transition:border-color .15s,box-shadow .15s}
+.svc:hover,.svc:focus-visible{border-color:var(--peri-deep);box-shadow:0 10px 30px rgba(20,40,90,.12);outline:none}
+.svc .tag{display:inline-block;font-size:.7rem;font-weight:600;color:#2c57b5;background:#e9f0fe;border-radius:99px;padding:3px 11px;margin-bottom:12px}
+.svc h3{font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:6px}
+.svc p{font-size:.84rem;line-height:1.6;color:rgba(0,0,0,.68)}
+
 .note{margin-top:34px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#777;max-width:760px;line-height:1.9}
 
 .footer{background:var(--ink);color:#fff;padding:60px 24px 36px}
@@ -118,7 +127,7 @@ img{max-width:100%;display:block}
   .section{padding:0 16px 80px}
   .gen{padding:24px 20px;border-radius:20px}
   .out{flex-direction:column}
-  .opts,.tips{grid-template-columns:1fr}
+  .opts,.tips,.more{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -164,7 +173,17 @@ img{max-width:100%;display:block}
       <div class="tip"><h2>Make a new one</h2><p>Use a different password for every account. Our <a href="/password/" style="text-decoration:underline">password generator</a> makes strong ones.</p></div>
       <div class="tip peri"><h2>Turn on MFA</h2><p>Multi-factor sign-in stops most attacks, even if a password leaks.</p></div>
     </div>
-    <p class="note">Worried about your business? Call (845) 604-1462.<br>Leak data from <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Have I Been Pwned</a>. linear is not affiliated with it.</p>
+    <h2 class="more-title">More free checks</h2>
+    <p class="more-sub">These open on other companies’ websites.</p>
+    <div class="more">
+      <a class="svc" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer"><span class="tag">Email</span><h3>Have I Been Pwned ↗</h3><p>Type your email address to see which data breaches it was in.</p></a>
+      <a class="svc" href="https://monitor.mozilla.org/" target="_blank" rel="noopener noreferrer"><span class="tag">Email</span><h3>Mozilla Monitor ↗</h3><p>Checks your email for leaks and can alert you about new ones. Free, from the makers of Firefox.</p></a>
+      <a class="svc" href="https://www.f-secure.com/en/identity-theft-checker" target="_blank" rel="noopener noreferrer"><span class="tag">Email</span><h3>F-Secure Checker ↗</h3><p>Emails you a report of the personal details that leaked along with your address.</p></a>
+      <a class="svc" href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer"><span class="tag">Website</span><h3>Google Safe Browsing ↗</h3><p>Not sure about a website? See if Google has marked it as dangerous.</p></a>
+      <a class="svc" href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer"><span class="tag">Link or file</span><h3>VirusTotal ↗</h3><p>Scans a link or file with many antivirus tools. What you submit is shared, so never upload anything private.</p></a>
+      <a class="svc" href="https://www.identitytheft.gov/" target="_blank" rel="noopener noreferrer"><span class="tag">Get help</span><h3>IdentityTheft.gov ↗</h3><p>Someone using your identity? Report it to the U.S. government and get a recovery plan.</p></a>
+    </div>
+    <p class="note">Worried about your business? Call (845) 604-1462.<br>Leak data from <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Have I Been Pwned</a>. linear is not affiliated with it or the other services listed here.</p>
   </div>
 </section>
 
@@ -186,6 +205,6 @@ img{max-width:100%;display:block}
   </div>
 </footer>
 
-<script src="/hacked/app.js"></script>
+<script src="/hacked/app.js?v=2"></script>
 </body>
 </html>
