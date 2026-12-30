@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Check: has your password leaked? | linear</title>
+<meta name="description" content="Free check: see if your password has shown up in a known data breach. Your password never leaves your browser.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src https://api.pwnedpasswords.com">
+<link rel="canonical" href="https://www.linearit.co/hacked/">
+<link rel="icon" type="image/png" href="/password/assets/icon.png?v=2">
+<link rel="apple-touch-icon" href="/password/assets/icon.png?v=2">
+<meta name="theme-color" content="#050507">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --peri:#6999f5;--peri-deep:#4d7fe8;--aqua:#70f2ff;--ink:#000;--paper:#fff;
+  --mono:'Space Grotesk',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+.nav{
+  position:fixed;top:0;left:0;right:0;height:96px;z-index:1000;
+  display:flex;align-items:center;
+  background:rgba(5,5,7,.82);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,.08);color:#fff;padding:0 24px;
+}
+.nav-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;gap:20px}
+.brand img{height:60px;width:auto;display:block}
+.nav-links{display:flex;gap:26px;margin-left:auto;align-items:center}
+.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--aqua)}
+.nav-cta{background:var(--aqua);color:var(--ink) !important;padding:10px 18px;border-radius:999px;font-weight:700 !important;white-space:nowrap}
+.nav-cta:hover{background:#8ff5ff}
+
+.hero{
+  padding:170px 24px 150px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(42% 55% at 12% 78%, rgba(105,153,245,.75) 0%, rgba(105,153,245,0) 100%),
+    radial-gradient(45% 60% at 82% 14%, rgba(112,242,255,.8) 0%, rgba(112,242,255,0) 100%),
+    linear-gradient(120deg,#fdfdfd 0%,#f4f7fb 100%);
+}
+.wrap{max-width:1200px;margin:0 auto;width:100%}
+.kicker{font-size:.72rem;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--peri-deep);display:block;margin-bottom:22px}
+.hero h1{font-weight:600;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;max-width:880px;margin-bottom:22px}
+.hero h1 .hl{color:var(--peri-deep)}
+.hero p{max-width:620px;color:rgba(0,0,0,.62);font-size:.95rem}
+
+.section{padding:0 24px 110px;margin-top:-90px;position:relative}
+.gen{
+  max-width:720px;background:var(--ink);color:#fff;border-radius:24px;padding:36px;
+  box-shadow:0 24px 60px rgba(20,40,90,.22);
+}
+.gen-label{font-size:.7rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55);display:block;margin-bottom:12px}
+.out{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
+#pw{
+  flex:1;min-width:0;background:#0d0f14;border:1px solid rgba(255,255,255,.14);color:#fff;
+  padding:16px 18px;border-radius:14px;font:500 1.15rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.04em;outline:none;
+}
+#pw:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(112,242,255,.2)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;font-family:inherit;
+  font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  padding:14px 22px;border-radius:999px;background:var(--aqua);color:var(--ink);transition:background .15s,transform .15s;white-space:nowrap;
+}
+.btn:hover{background:#8ff5ff;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.ghost:hover{border-color:var(--aqua);color:var(--aqua);background:transparent}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.out .btn{flex:none}
+.privacy{font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.6}
+.result{margin-top:22px;border-radius:16px;padding:20px 22px;border:1px solid rgba(255,255,255,.16);background:#0d0f14}
+.result[hidden]{display:none}
+.result h2{font-size:1.05rem;font-weight:700;line-height:1.4;margin-bottom:6px}
+.result p{font-size:.88rem;line-height:1.65;color:rgba(255,255,255,.78)}
+.result a{color:var(--aqua);text-decoration:underline;text-underline-offset:3px}
+.result.bad{border-color:#ff5757;background:rgba(255,87,87,.1)}
+.result.bad h2{color:#ff8a8a}
+.result.good{border-color:#7ed957;background:rgba(126,217,87,.09)}
+.result.good h2{color:#9be87a}
+.result.warn{border-color:#ffbd59}
+.result.warn h2{color:#ffbd59}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.tips{max-width:720px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.tip{border-radius:20px;padding:24px 22px;border:1px solid rgba(10,10,10,.09);background:#fff}
+.tip.aqua{background:var(--aqua);border-color:transparent}
+.tip.peri{background:var(--peri);border-color:transparent}
+.tip h2{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.tip p{font-size:.8rem;line-height:1.65;opacity:.8}
+
+.note{margin-top:34px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#777;max-width:760px;line-height:1.9}
+
+.footer{background:var(--ink);color:#fff;padding:60px 24px 36px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center;margin-bottom:40px}
+.footer-top img{height:48px;width:auto}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.footer-links a:hover{color:var(--aqua)}
+.footer-base{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.footer-base .site{color:var(--aqua)}
+
+@media (max-width:680px){
+  .nav{height:80px}
+  .brand img{height:46px}
+  .nav-links a:not(.nav-cta){display:none}
+  .hero{padding:130px 20px 120px}
+  .section{padding:0 16px 80px}
+  .gen{padding:24px 20px;border-radius:20px}
+  .out{flex-direction:column}
+  .opts,.tips{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img src="/zurech3/assets/logo-white.svg" alt="linear"></a>
+    <div class="nav-links">
+      <a href="/#services">Services</a>
+      <a href="/filter/">Filters</a>
+      <a href="/password/">Passwords</a>
+      <a href="/hacked/" class="active">Security check</a>
+      <a class="nav-cta" href="/#contact">Book a consult</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Tools&nbsp;&nbsp;/&nbsp;&nbsp;Security check</span>
+    <h1>Has your password <span class="hl">been leaked?</span></h1>
+    <p>Type a password to see if it has shown up in a known data breach. Your password never leaves your browser, and nothing is saved.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="gen">
+      <label class="gen-label" for="pw">Password to check</label>
+      <div class="out">
+        <input type="password" id="pw" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="privacy">
+        <button class="btn ghost" id="showBtn" type="button" aria-pressed="false">Show</button>
+        <button class="btn" id="checkBtn" type="button">Check</button>
+      </div>
+      <p class="privacy" id="privacy">Your browser scrambles the password and sends only the first 5 characters of the scrambled code. The full password is never sent to us or anyone else.</p>
+      <div class="result" id="result" role="status" aria-live="polite" hidden><h2 id="resTitle"></h2><p id="resText"></p></div>
+      <noscript><p class="privacy">This check needs JavaScript turned on.</p></noscript>
+    </div>
+
+    <div class="tips">
+      <div class="tip aqua"><h2>If it leaked</h2><p>Change it everywhere you use it. Start with your email and your bank.</p></div>
+      <div class="tip"><h2>Make a new one</h2><p>Use a different password for every account. Our <a href="/password/" style="text-decoration:underline">password generator</a> makes strong ones.</p></div>
+      <div class="tip peri"><h2>Turn on MFA</h2><p>Multi-factor sign-in stops most attacks, even if a password leaks.</p></div>
+    </div>
+    <p class="note">Worried about your business? Call (845) 604-1462.<br>Leak data from <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Have I Been Pwned</a>. linear is not affiliated with it.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="/"><img src="/zurech3/assets/logo-white.svg" alt="linear"></a>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/filter/">Filters</a>
+        <a href="/#contact">Contact</a>
+        <a href="tel:+18456041462">(845) 604-1462</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="year">2026</span> linear · Straightforward IT excellence · Monroe, NY</span>
+      <span class="site">linearit.co</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/hacked/app.js"></script>
+</body>
+</html>
